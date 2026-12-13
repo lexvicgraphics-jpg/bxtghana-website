@@ -21,24 +21,26 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
 .edit-toggle { background: #fffbeb; border: 1px solid #fcd34d; color: #b45309; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; transition: 0.2s; margin-left: 6px; }
 .edit-toggle.editing { background: #0077b6; border-color: #0077b6; color: #ffffff; }
 
-.hero { background: linear-gradient(to bottom, #f0f9ff 0%, #ffffff 100%); border-bottom: 1px solid #e2e8f0; padding: 64px 24px; }
-.hero-grid { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 40px; }
+/* Full-Width 1240px Widescreen Hero (Zero Empty Side Space) */
+.hero { background: linear-gradient(to bottom, #f0f9ff 0%, #ffffff 100%); border-bottom: 1px solid #e2e8f0; padding: 56px 24px 64px; }
+.hero-grid { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 38px; }
 .eyebrow { display: inline-block; color: #0077b6; font-size: 12px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 14px; }
-.hero h1 { font-size: 46px; font-weight: 900; line-height: 1.14; color: #0f172a; letter-spacing: -0.8px; margin-bottom: 18px; }
-.hero p { font-size: 17px; color: #475569; max-width: 680px; margin: 0 auto 30px; }
+.hero h1 { font-size: 48px; font-weight: 900; line-height: 1.12; color: #0f172a; letter-spacing: -0.8px; margin-bottom: 18px; max-width: 880px; }
+.hero p { font-size: 18px; color: #475569; max-width: 740px; margin: 0 auto 30px; }
 .cta-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
-.btn-sea { background: #0077b6; color: #ffffff; border: none; padding: 14px 28px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(0, 119, 182, 0.28); transition: 0.2s; }
+.btn-sea { background: #0077b6; color: #ffffff; border: none; padding: 15px 30px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(0, 119, 182, 0.28); transition: 0.2s; }
 .btn-sea:hover { background: #005f92; transform: translateY(-2px); }
-.btn-outline { background: #ffffff; color: #0077b6; border: 2px solid #0077b6; padding: 12px 26px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+.btn-outline { background: #ffffff; color: #0077b6; border: 2px solid #0077b6; padding: 13px 28px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; }
 .btn-outline:hover { background: #f0f9ff; }
 
-.hero-frame { width: 100%; position: relative; background: #ffffff; border: 1px solid #bae6fd; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 45px rgba(0, 119, 182, 0.14); text-align: left; }
-.hero-flash-badge { position: absolute; top: 14px; left: 14px; z-index: 5; background: rgba(255, 255, 255, 0.94); color: #0077b6; border: 1px solid #7dd3fc; font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 99px; letter-spacing: 0.8px; text-transform: uppercase; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-.hero-frame img { width: 100%; height: 420px; object-fit: cover; display: block; transition: opacity 0.45s ease, transform 0.6s ease; }
+.hero-frame { width: 100%; position: relative; background: #0f172a; border: 2px solid #bae6fd; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 55px rgba(0, 119, 182, 0.18); text-align: left; }
+.hero-flash-badge { position: absolute; top: 18px; left: 18px; z-index: 5; background: rgba(255, 255, 255, 0.96); color: #0077b6; border: 1px solid #7dd3fc; font-size: 12px; font-weight: 800; padding: 6px 14px; border-radius: 99px; letter-spacing: 0.8px; text-transform: uppercase; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+.hero-counter { position: absolute; top: 18px; right: 18px; z-index: 5; background: rgba(15, 23, 42, 0.85); color: #ffffff; font-size: 12px; font-weight: 800; padding: 6px 14px; border-radius: 99px; }
+.hero-frame img { width: 100%; height: 500px; object-fit: cover; display: block; transition: opacity 0.45s ease, transform 0.8s ease; }
 .hero-frame:hover img { transform: scale(1.03); }
-.hero-caption { padding: 20px 24px; border-top: 4px solid #0077b6; background: #ffffff; }
-.hero-caption strong { color: #0077b6; font-size: 17px; display: block; margin-bottom: 4px; }
-.hero-caption span { color: #475569; font-size: 14px; }
+.hero-caption { padding: 22px 28px; border-top: 4px solid #0077b6; background: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.hero-caption strong { color: #0077b6; font-size: 19px; display: block; margin-bottom: 3px; }
+.hero-caption span { color: #475569; font-size: 14.5px; }
 
 .vendor-bar { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 26px 0; overflow: hidden; }
 .vendor-label { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: #64748b; margin-bottom: 16px; }
@@ -60,7 +62,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
 .srv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 36px; }
 .srv-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(0, 119, 182, 0.06); transition: 0.25s; display: flex; flex-direction: column; }
 .srv-card:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(0, 119, 182, 0.15); border-color: #0077b6; }
-.srv-img-wrap { position: relative; height: 240px; overflow: hidden; background: #e2e8f0; }
+.srv-img-wrap { position: relative; height: 245px; overflow: hidden; background: #e2e8f0; }
 .srv-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
 .srv-card:hover img { transform: scale(1.05); }
 .srv-pill { position: absolute; bottom: 14px; left: 16px; background: #0077b6; color: #ffffff; font-size: 11px; font-weight: 800; padding: 6px 13px; border-radius: 6px; letter-spacing: 0.8px; text-transform: uppercase; }
@@ -86,5 +88,5 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
   .srv-grid, .two-col { grid-template-columns: 1fr; }
   .stats-row { grid-template-columns: repeat(2, 1fr); }
   .hero h1 { font-size: 34px; }
-  .hero-frame img { height: 280px; }
+  .hero-frame img { height: 290px; }
 }
