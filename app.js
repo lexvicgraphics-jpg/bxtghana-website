@@ -13,7 +13,7 @@
   };
   document.head.appendChild(ni);
 
-  // ABOUT PAGE CONTENT
+  // ABOUT PAGE
   var aboutBox = el('div', 'py-16 px-4 max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center');
   var aLeft = el('div');
   aLeft.appendChild(el('span', 'text-xs font-bold text-blue-700 uppercase tracking-widest', 'Company History'));
@@ -46,7 +46,7 @@
   aboutBox.appendChild(aImgWrap);
   r.aboutSec.appendChild(aboutBox);
 
-  // SOLUTIONS PAGE CONTENT
+  // SOLUTIONS PAGE
   var srvIn = el('div', 'py-16 px-4 max-w-7xl mx-auto');
   var srvTop = el('div', 'text-center max-w-3xl mx-auto mb-10');
   srvTop.appendChild(el('span', 'text-xs font-bold text-blue-700 uppercase tracking-widest', 'Core Capabilities'));
@@ -65,7 +65,7 @@
   var mTitle = el('h3', 'text-2xl font-bold text-slate-900 mb-2');
   var mDesc = el('p', 'text-slate-600 text-sm leading-relaxed mb-6');
   var mBtns = el('div', 'flex gap-3');
-  var mQuote = el('button', 'bg-blue-700 hover:bg-blue-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm', 'Request Service Quote');
+  var mQuote = el('button', 'bg-blue-700 hover:bg-blue-600 text-white font-bold px-5 py-2.5 rounded-xl text-sm', 'Request Service');
   var mClose = el('button', 'bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-5 py-2.5 rounded-xl text-sm', 'Close');
   mClose.onclick = function() { modal.classList.add('hidden'); };
   mBtns.appendChild(mQuote);
@@ -166,7 +166,6 @@
 
   var foot = el('footer', 'bg-slate-950 py-8 px-4 text-slate-400 text-center text-xs', '© ' + new Date().getFullYear() + ' Bit-Expert Technology (bxtghana.com). Together We Make It Perfect.');
   r.root.appendChild(foot);
-
   window.BXT.showPage('home');
 
   fetch('content.json').then(function(res) { return res.json(); }).then(function(d) {
