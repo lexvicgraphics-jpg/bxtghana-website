@@ -1,27 +1,40 @@
 (function() {
   var base = atob('aHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLQ==');
   function photo(id) { return base + id + '?auto=format&fit=crop&w=1000&q=85'; }
+  function mk(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt) e.textContent = txt;
+    return e;
+  }
 
-  // Load Hero & About photos
-  document.querySelectorAll('img[data-photo]').forEach(function(img) {
-    img.src = photo(img.getAttribute('data-photo'));
-  });
+  // 1. Load Hero & About Photos
+  var pImgs = document.querySelectorAll('img[data-photo]');
+  for (var i = 0; i < pImgs.length; i++) {
+    pImgs[i].src = photo(pImgs[i].getAttribute('data-photo'));
+  }
 
-  // Tab switching
+  // 2. Wire Up Navigation Buttons
   function openTab(id) {
-    document.querySelectorAll('.tab-page').forEach(function(p) { p.style.display = 'none'; });
-    document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+    var pages = document.querySelectorAll('.tab-page');
+    for (var i = 0; i < pages.length; i++) { pages[i].style.display = 'none'; }
+    var btns = document.querySelectorAll('.nav-btn');
+    for (var j = 0; j < btns.length; j++) { btns[j].classList.remove('active'); }
     var tp = document.getElementById('page-' + id);
     var tb = document.getElementById('btn-' + id);
     if (tp) tp.style.display = 'block';
     if (tb) tb.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  document.querySelectorAll('[data-tab]').forEach(function(btn) {
-    btn.addEventListener('click', function() { openTab(btn.getAttribute('data-tab')); });
-  });
 
-  // 8 IT, Cybersecurity, Data Recovery & Digital Forensics Services
+  var tabBtns = document.querySelectorAll('[data-tab]');
+  for (var t = 0; t < tabBtns.length; t++) {
+    (function(b) {
+      b.addEventListener('click', function() { openTab(b.getAttribute('data-tab')); });
+    })(tabBtns[t]);
+  }
+
+  // 3. Build 8 IT, Cybersecurity, Data Recovery & Digital Forensics Cards
   var services = [
     { title: 'Enterprise Data Center & Server Infrastructure', cat: 'network', id: '1558494949-ef010cbdcc31', desc: 'End-to-end design, rack mounting, server virtualization (VMware/Dell/HP), power redundancy, and cooling for zero-downtime operations.' },
     { title: 'Cybersecurity & Penetration Testing', cat: 'security', id: '1550751827-4bd374c3f58b', desc: 'Dynamic and static vulnerability assessments, firewall hardening, intrusion prevention, and ethical penetration testing against backdoors.' },
@@ -35,14 +48,23 @@
 
   var grid = document.getElementById('srv-grid');
   var fBar = document.getElementById('filter-bar');
+
   function drawServices(cat) {
     if (!grid) return;
     grid.innerHTML = '';
     services.filter(function(s) { return cat === 'all' || s.cat === cat; }).forEach(function(s) {
-      var card = document.createElement('div');
-      card.className = 'srv-card';
-      card.innerHTML = '<img src="' + photo(s.id) + '" alt="' + s.title + '" />' +
-        '<div class="srv-body"><div><h4>' + s.title + '</h4><p>' + s.desc + '</p></div><span class="srv-link">Request Service &rarr;</span></div>';
+      var card = mk('div', 'srv-card');
+      var img = mk('img');
+      img.src = photo(s.id);
+      img.alt = s.title;
+      var body = mk('div', 'srv-body');
+      var top = mk('div');
+      top.appendChild(mk('h4', '', s.title));
+      top.appendChild(mk('p', '', s.desc));
+      body.appendChild(top);
+      body.appendChild(mk('span', 'srv-link', 'Request Service ->'));
+      card.appendChild(img);
+      card.appendChild(body);
       card.onclick = function() {
         var box = document.getElementById('q-msg');
         if (box) box.value = 'Technical request regarding: ' + s.title;
@@ -53,12 +75,17 @@
   }
 
   if (fBar) {
-    [{c:'all',l:'All IT Solutions'},{c:'network',l:'Data Center, Fiber & VoIP'},{c:'security',l:'Cybersecurity & CCTV'},{c:'forensics',l:'Data Recovery & Forensics'}].forEach(function(f, i) {
-      var b = document.createElement('button');
-      b.className = i === 0 ? 'f-btn active' : 'f-btn';
-      b.textContent = f.l;
+    var cats = [
+      { c: 'all', l: 'All IT Solutions' },
+      { c: 'network', l: 'Data Center, Fiber & VoIP' },
+      { c: 'security', l: 'Cybersecurity & CCTV' },
+      { c: 'forensics', l: 'Data Recovery & Forensics' }
+    ];
+    cats.forEach(function(f, idx) {
+      var b = mk('button', idx === 0 ? 'f-btn active' : 'f-btn', f.l);
       b.onclick = function() {
-        fBar.querySelectorAll('.f-btn').forEach(function(x) { x.classList.remove('active'); });
+        var allB = fBar.querySelectorAll('.f-btn');
+        for (var x = 0; x < allB.length; x++) { allB[x].classList.remove('active'); }
         b.classList.add('active');
         drawServices(f.c);
       };
@@ -67,22 +94,32 @@
   }
   drawServices('all');
 
-  // Contact form
+  // 4. Build Contact Form Cleanly
   var slot = document.getElementById('contact-form-slot');
   if (slot) {
-    slot.innerHTML = '<h3 style="margin-bottom:14px;">Submit Technical Request</h3>' +
-      '<input id="q-name" class="input" placeholder="Your Name / Organization" />' +
-      '<input id="q-email" class="input" placeholder="Your Email Address" />' +
-      '<textarea id="q-msg" class="input" rows="4" placeholder="Describe your data center, security, recovery, or forensics need..."></textarea>' +
-      '<button id="q-send" class="btn-primary" style="width:100%;">Send Technical Request</button>';
-    document.getElementById('q-send').onclick = function() {
-      var n = document.getElementById('q-name').value;
-      var m = document.getElementById('q-msg').value;
-      if (!n || !m) { alert('Please enter your name and project details.'); return; }
-      alert('Thank you, ' + n + '! Our 24/7 Bit-Expert engineering team will contact you shortly.');
-      document.getElementById('q-name').value = '';
-      document.getElementById('q-email').value = '';
-      document.getElementById('q-msg').value = '';
+    var fh = mk('h3', '', 'Submit Technical Request');
+    fh.style.marginBottom = '14px';
+    var iName = mk('input', 'input');
+    iName.id = 'q-name';
+    iName.placeholder = 'Your Name / Organization';
+    var iEmail = mk('input', 'input');
+    iEmail.id = 'q-email';
+    iEmail.placeholder = 'Your Email Address';
+    var iMsg = mk('textarea', 'input');
+    iMsg.id = 'q-msg';
+    iMsg.rows = 4;
+    iMsg.placeholder = 'Describe your data center, security, recovery, or forensics need...';
+    var sBtn = mk('button', 'btn-primary', 'Send Technical Request');
+    sBtn.style.width = '100%';
+    sBtn.onclick = function() {
+      if (!iName.value || !iMsg.value) { alert('Please enter your name and project details.'); return; }
+      alert('Thank you, ' + iName.value + '! Our 24/7 Bit-Expert engineering team will contact you shortly.');
+      iName.value = ''; iEmail.value = ''; iMsg.value = '';
     };
+    slot.appendChild(fh);
+    slot.appendChild(iName);
+    slot.appendChild(iEmail);
+    slot.appendChild(iMsg);
+    slot.appendChild(sBtn);
   }
 })();
