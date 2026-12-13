@@ -4,22 +4,18 @@ window.SITE = {};
   window.SITE.mk = mk;
 
   var app = document.getElementById('app');
-
-  // Sticky Glass Navbar + Front-End Edit Toggle
   var nav = mk('nav', 'nav'), ni = mk('div', 'nav-in');
   var brand = mk('button', 'brand');
-  brand.appendChild(mk('span', 'brand-icon', 'BX'));
-  var bTxt = mk('span', 'editable', 'BIT-EXPERT ');
-  bTxt.appendChild(mk('span', '', 'TECH'));
+  brand.appendChild(mk('span', 'brand-mark', 'BX'));
+  var bTxt = mk('span', 'editable', 'BIT-EXPERT '); bTxt.appendChild(mk('span', '', 'GLOBAL'));
   brand.appendChild(bTxt);
 
   var menu = mk('div', 'nav-menu'), btns = {};
-  [['home','Home'],['services','IT Solutions'],['about','About'],['contact','Contact']].forEach(function(p, i) {
+  [['home','Home'],['services','Solutions'],['about','About'],['contact','Contact']].forEach(function(p, i) {
     var b = mk('button', i === 0 ? 'nav-btn active' : 'nav-btn', p[1]);
     b.onclick = function() { window.SITE.go(p[0]); };
     menu.appendChild(b); btns[p[0]] = b;
   });
-
   var editBtn = mk('button', 'edit-toggle', '✎ Edit Page');
   menu.appendChild(editBtn);
   ni.appendChild(brand); ni.appendChild(menu); nav.appendChild(ni); app.appendChild(nav);
@@ -35,62 +31,75 @@ window.SITE = {};
   };
   brand.onclick = function() { window.SITE.go('home'); };
 
-  // HERO SECTION (Fresh Clean IT Agency Copy)
+  // HERO (International Enterprise Copy)
   var hero = mk('section', 'hero'), hg = mk('div', 'hero-grid'), hl = mk('div');
   var pill = mk('div', 'pill'); pill.appendChild(mk('span', 'dot'));
-  var pTxt = mk('span', 'editable', 'NEXT-GEN ENTERPRISE IT & CLOUD ENGINEERING'); pill.appendChild(pTxt);
-  var h1 = mk('h1', 'editable', 'Modern Infrastructure, Cloud & Cyber Defense Built for Scale.');
-  var sub = mk('p', 'editable', 'We architect resilient enterprise networks, deploy Microsoft Cloud ecosystems, and protect mission-critical data with 24/7 engineering support.');
+  pill.appendChild(mk('span', 'editable', 'GLOBAL CLOUD, ZERO-TRUST & INFRASTRUCTURE'));
+  var h1 = mk('h1', 'editable', 'Resilient Infrastructure & Autonomous Cyber Defense.');
+  var sub = mk('p', 'editable', 'We engineer fault-tolerant hybrid cloud architectures, zero-trust enterprise networks, and 24/7 security operations centers built for modern global enterprises.');
   var cRow = mk('div', 'cta-row');
-  var c1 = mk('button', 'btn-glow', 'Explore Solutions →'); c1.onclick = function() { window.SITE.go('services'); };
-  var c2 = mk('button', 'btn-ghost', 'Start a Project'); c2.onclick = function() { window.SITE.go('contact'); };
+  var c1 = mk('button', 'btn-emerald', 'Explore Capabilities ->'); c1.onclick = function() { window.SITE.go('services'); };
+  var c2 = mk('button', 'btn-ghost', 'Schedule Briefing'); c2.onclick = function() { window.SITE.go('contact'); };
   cRow.appendChild(c1); cRow.appendChild(c2);
   hl.appendChild(pill); hl.appendChild(h1); hl.appendChild(sub); hl.appendChild(cRow);
 
-  // Floating Live Telemetry Panel
-  var tele = mk('div', 'tele-card');
-  var th = mk('div', ''); th.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;';
-  th.appendChild(mk('strong', 'editable', 'LIVE INFRASTRUCTURE STATUS'));
+  // Floating Live Operations Matrix
+  var tele = mk('div', 'tele-card'), th = mk('div', '');
+  th.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;';
+  th.appendChild(mk('strong', 'editable', 'GLOBAL OPERATIONS TELEMETRY'));
   th.appendChild(mk('span', 'tele-badge', '● 99.99% SLA'));
   tele.appendChild(th);
-  [
-    ['Cloud & Hybrid Servers', 'Azure • Microsoft 365 • VMware'],
-    ['Zero-Trust Cybersecurity', 'Threat Detection & Pen-Testing'],
-    ['Core Fiber & Switching', 'Cisco • Extreme • Fluke Verified'],
-    ['24/7 NOC Engineering', 'Rapid On-Site & Remote Desk']
-  ].forEach(function(item) {
+  [['Multi-Cloud & Hybrid Core','Microsoft Azure • AWS • VMware'],['Zero-Trust Security Fabric','SOC Monitoring & Threat Hunting'],['Software-Defined Networking','SD-WAN • Core Routing • Optical'],['Autonomous Incident Response','Sub-15 Min Engineering Escalation']].forEach(function(item) {
     var r = mk('div', 'tele-row'), l = mk('div');
     l.appendChild(mk('div', 'editable', item[0])).style.fontWeight = '700';
-    l.appendChild(mk('div', 'editable', item[1])).style.cssText = 'font-size:12px;color:#94a3b8;';
-    r.appendChild(l); r.appendChild(mk('span', 'tele-badge', 'ONLINE'));
-    tele.appendChild(r);
+    l.appendChild(mk('div', 'editable', item[1])).style.cssText = 'font-size:12px;color:#a1a1aa;';
+    r.appendChild(l); r.appendChild(mk('span', 'tele-badge', 'VERIFIED')); tele.appendChild(r);
   });
   hg.appendChild(hl); hg.appendChild(tele); hero.appendChild(hg); pages.home.appendChild(hero);
 
-  // Scroll-Animated Stats Section
-  var lSec = mk('section', 'light-sec'), wrap = mk('div', 'wrap'), sBar = mk('div', 'stats-bar'), statEls = [];
-  [{t:24,s:'/7',l:'Active NOC Support'},{t:99,s:'.9%',l:'Infrastructure Uptime'},{t:15,s:'m',l:'Incident Response SLA'},{t:100,s:'%',l:'Certified Engineers'}].forEach(function(st) {
-    var b = mk('div', 'stat-box'), v = mk('div', 'stat-val', '0' + st.s), lbl = mk('div', 'stat-lbl editable', st.l);
-    b.appendChild(v); b.appendChild(lbl); sBar.appendChild(b);
-    statEls.push({ el: v, t: st.t, s: st.s, done: false });
+  // Live Scrolling Kinetic Ticker
+  var tick = mk('div', 'ticker'), track = mk('div', 'ticker-track');
+  var items = ['ZERO-TRUST ARCHITECTURE','MICROSOFT CLOUD MODERNIZATION','24/7 AUTONOMOUS SOC','HIGH-DENSITY DATA CENTERS','OFFENSIVE PENETRATION TESTING','SD-WAN & OPTICAL BACKBONES'];
+  items.concat(items).forEach(function(txt) {
+    var sp = mk('span', ''); sp.innerHTML = '<b>◆</b>' + txt; track.appendChild(sp);
   });
-  wrap.appendChild(sBar); lSec.appendChild(wrap); pages.home.appendChild(lSec);
+  tick.appendChild(track); pages.home.appendChild(tick);
 
-  var obs = new IntersectionObserver(function(entries) {
-    if (entries[0].isIntersecting) {
-      statEls.forEach(function(it) {
-        if (it.done) return; it.done = true;
-        var c = 0, step = Math.max(1, Math.ceil(it.t / 30));
-        var tm = setInterval(function() { c += step; if (c >= it.t) { c = it.t; clearInterval(tm); } it.el.textContent = c + it.s; }, 35);
-      });
-    }
-  }, { threshold: 0.25 });
-  obs.observe(sBar);
+  // Home Section 2: Animated Metrics + Bento Capabilities (Right After Hero!)
+  var lSec = mk('section', 'light-sec'), wrap = mk('div', 'wrap'), sBar = mk('div', 'stats-bar');
+  [['99.99%','Core Uptime SLA'],['<15m','Threat Containment'],['24/7','Global NOC Coverage'],['100%','ISO-Aligned Delivery']].forEach(function(st) {
+    var b = mk('div', 'stat-box');
+    b.appendChild(mk('div', 'stat-val editable', st[0]));
+    b.appendChild(mk('div', 'stat-lbl editable', st[1]));
+    sBar.appendChild(b);
+  });
+  wrap.appendChild(sBar);
 
-  // Front-End Visual Editor Bar (Click "Edit Page" to edit any text live!)
+  var bHead = mk('div', ''); bHead.style.textAlign = 'center';
+  bHead.appendChild(mk('span', 'stat-lbl editable', 'CORE ARCHITECTURAL PILLARS'));
+  var bh2 = mk('h2', 'editable', 'Built for High-Stakes Enterprise Environments'); bh2.style.cssText = 'font-size:36px;font-weight:900;margin:8px 0 10px;';
+  bHead.appendChild(bh2);
+  wrap.appendChild(bHead);
+
+  var bGrid = mk('div', 'bento-grid');
+  [
+    ['01 // CLOUD & WORKPLACE','Hybrid Cloud Transformation','Seamless migration to Microsoft Azure and Microsoft 365 with automated disaster recovery, identity governance, and cost optimization.'],
+    ['02 // CYBER RESILIENCE','Zero-Trust & Offensive Security','Continuous vulnerability engineering, red-team penetration testing, and hardened perimeter architectures that neutralize breaches early.'],
+    ['03 // INFRASTRUCTURE','Next-Gen Network & Data Centers','High-throughput SD-WAN switching, structured optical backbones, and virtualized compute clusters engineered for zero bottlenecks.']
+  ].forEach(function(p) {
+    var c = mk('div', 'bento-card');
+    c.appendChild(mk('small', 'editable', p[0]));
+    c.appendChild(mk('h3', 'editable', p[1]));
+    c.appendChild(mk('p', 'editable', p[2]));
+    bGrid.appendChild(c);
+  });
+  wrap.appendChild(bGrid);
+  lSec.appendChild(wrap); pages.home.appendChild(lSec);
+
+  // Front-End Visual Editor
   var eBar = mk('div', 'edit-bar');
-  eBar.appendChild(mk('span', '', 'Visual Edit Mode Active: Click any text to edit'));
-  var saveEdits = mk('button', 'btn-glow', 'Save Changes'); saveEdits.style.padding = '8px 16px';
+  eBar.appendChild(mk('span', '', 'Visual Edit Mode: Click any text to edit'));
+  var saveEdits = mk('button', 'btn-emerald', 'Save Edits'); saveEdits.style.padding = '8px 16px';
   var resetEdits = mk('button', 'btn-ghost', 'Reset'); resetEdits.style.padding = '8px 14px';
   eBar.appendChild(saveEdits); eBar.appendChild(resetEdits); app.appendChild(eBar);
 
@@ -109,10 +118,10 @@ window.SITE = {};
     var saved = {};
     document.querySelectorAll('.editable').forEach(function(el, idx) { saved['ed-' + idx] = el.innerHTML; });
     localStorage.setItem('bxt_custom_edits', JSON.stringify(saved));
-    alert('Your front-end edits have been saved in this browser!');
+    alert('Front-end edits saved!');
   };
   resetEdits.onclick = function() { localStorage.removeItem('bxt_custom_edits'); location.reload(); };
 
-  app.appendChild(mk('footer', 'footer editable', '© 2026 Bit-Expert Technology. Enterprise IT, Cloud & Cybersecurity.'));
+  app.appendChild(mk('footer', 'footer editable', '© 2026 Bit-Expert Technology. Enterprise Cloud, Networking & Cyber Defense.'));
   window.SITE.pages = pages;
 })();
