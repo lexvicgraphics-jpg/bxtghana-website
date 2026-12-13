@@ -1,146 +1,96 @@
+window.BXT = {};
 (function() {
-  if (!window.BXT || !window.BXT.refs) return;
-  var el = window.BXT.el, r = window.BXT.refs;
+  var base = atob('aHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLQ==');
+  window.BXT.photo = function(id) { return base + id + '?auto=format&fit=crop&w=1100&q=85'; };
+  function mk(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
+  window.BXT.mk = mk;
 
-  var DATA = {
-    aboutHeading: "Certified IT & Cybersecurity Engineers in Ghana",
-    aboutText: "Bit-Expert Technology is a premier Ghanaian IT infrastructure and cybersecurity company specializing in enterprise network engineering, data center deployment, business support, and hardware logistics. Managed and run by certified professionals with deep field experience, we guarantee complete client satisfaction on every contract.",
-    objectivesText: "Bit-Expert Technology is dedicated to supplying and deploying enterprise-grade network hardware and security systems. We consider our reputation to be our foremost asset—maintained by ensuring continuous uptime and client satisfaction.",
-    aimText: "Bit-Expert focuses on designing, implementing, securing, and maintaining mission-critical IT and network infrastructures across Cisco, IronPort, Bluecoat, Extreme, Cyberoam, VMware, HP, Dell, Fluke, and Symantec.",
-    supportText: "Bit-Expert provides a twenty-four (24) hour, seven (7) days a week customer care and rapid field engineering response desk to resolve technical incidents immediately and keep your business operations uninterrupted.",
-    address: "Accra, Ghana", phone: "+233 XX XXX XXXX", email: "info@bxtghana.com",
-    services: [
-      { title: "Enterprise Data Center & Server Infrastructure", category: "network", photoId: "1558494949-ef010cbdcc31", description: "End-to-end design, rack mounting, server virtualization (VMware/Dell/HP), power redundancy, and structured cooling built for zero-downtime operations." },
-      { title: "Cybersecurity & Penetration Testing", category: "security", photoId: "1550751827-4bd374c3f58b", description: "Dynamic and static vulnerability assessments, firewall hardening, intrusion prevention, and ethical penetration testing to uncover backdoors before attackers strike." },
-      { title: "Data Recovery & Disaster Resilience", category: "forensics", photoId: "1597852074816-d933c2d293f3", description: "Rapid recovery of critical business data from failed RAID arrays, damaged servers, corrupted databases, and ransomware incidents." },
-      { title: "Digital Forensics & Incident Response", category: "forensics", photoId: "1563986768609-322da13575f3", description: "Forensic acquisition, log analysis, malware investigation, and chain-of-custody digital evidence reporting to trace security breaches." },
-      { title: "Structured Network Cabling & Fiber Optics", category: "network", photoId: "1544197150-b99a580bb7a8", description: "High-speed glass-core fiber optic backbones and certified Cat6/Cat6A copper cabling tested with Fluke analyzers to maximize bandwidth." },
-      { title: "CCTV Surveillance & Biometric Access Control", category: "security", photoId: "1557597774-9d273605dfa9", description: "Design, installation, and maintenance of IP video surveillance, biometric door access control, intruder alarms, and time & attendance systems." },
-      { title: "Cloud Infrastructure & Hybrid Collaboration", category: "network", photoId: "1451187580459-43490279c0fa", description: "Secure on- and off-premises cloud architecture delivering encrypted data security, scalability, mobility, and full administrative control." },
-      { title: "IP Phone Systems (VoIP & Hosted PBX)", category: "network", photoId: "1520333789090-1afc82db536a", description: "Modern enterprise VoIP telephony and SIP trunking that replaces legacy PBX closets and dramatically lowers local and international call costs." }
-    ]
+  var root = document.getElementById('app-root');
+
+  // Top Bar
+  var tb = mk('div', 'topbar'), tbi = mk('div', 'topbar-in');
+  var gld = mk('span', 'gold'); gld.appendChild(mk('span', 'live-dot')); gld.appendChild(document.createTextNode('TOGETHER WE MAKE IT PERFECT'));
+  tbi.appendChild(gld); tbi.appendChild(mk('span', '', '24/7 Customer Care & Rapid Field Engineering Desk  |  Accra, Ghana'));
+  tb.appendChild(tbi); root.appendChild(tb);
+
+  // Navbar
+  var nav = mk('nav', 'nav'), ni = mk('div', 'nav-in');
+  var logo = mk('button', 'logo'); logo.appendChild(mk('span', 'logo-mark')); logo.appendChild(document.createTextNode('BIT-EXPERT ')); logo.appendChild(mk('span', '', 'TECHNOLOGY'));
+  var links = mk('div', 'nav-links'), btns = {};
+  [['home','Home'],['about','About Us'],['services','Our Services'],['contact','24/7 Support & Contact']].forEach(function(p, i) {
+    var b = mk('button', i === 0 ? 'nav-btn active' : 'nav-btn', p[1]);
+    b.onclick = function() { window.BXT.go(p[0]); };
+    links.appendChild(b); btns[p[0]] = b;
+  });
+  logo.onclick = function() { window.BXT.go('home'); };
+  ni.appendChild(logo); ni.appendChild(links); nav.appendChild(ni); root.appendChild(nav);
+
+  // 4 Page Containers
+  var pages = { home: mk('div'), about: mk('div'), services: mk('div'), contact: mk('div') };
+  pages.about.style.display = 'none'; pages.services.style.display = 'none'; pages.contact.style.display = 'none';
+  root.appendChild(pages.home); root.appendChild(pages.about); root.appendChild(pages.services); root.appendChild(pages.contact);
+
+  window.BXT.go = function(id) {
+    Object.keys(pages).forEach(function(k) { pages[k].style.display = (k === id) ? 'block' : 'none'; });
+    Object.keys(btns).forEach(function(k) { btns[k].className = (k === id) ? 'nav-btn active' : 'nav-btn'; });
+    window.scrollTo(0, 0);
   };
 
-  // About Page
-  var ab = el('div', 'section two-col');
-  var aL = el('div');
-  aL.appendChild(el('span', 'eyebrow', 'Company History'));
-  var aHead = el('h2', 'sec-title', DATA.aboutHeading);
-  var aTxt = el('p', '', DATA.aboutText);
-  var objCard = el('div', 'card-white');
-  objCard.appendChild(el('h3', '', 'Our Objectives'));
-  var objTxt = el('p', '', DATA.objectivesText);
-  objCard.appendChild(objTxt);
+  // HOME HERO
+  var hero = mk('section', 'hero'), hbg = mk('img', 'hero-bg'), hg = mk('div', 'hero-grid'), hl = mk('div');
+  hbg.src = window.BXT.photo('1558494949-ef010cbdcc31'); hero.appendChild(hbg);
+  hl.appendChild(mk('div', 'badge', 'Together We Make It Perfect'));
+  hl.appendChild(mk('h1', '', 'Bit-Expert is the Best Choice for All Network & IT Services'));
+  hl.appendChild(mk('p', '', 'Enterprise network infrastructure, data centers, Microsoft Cloud, cybersecurity & penetration testing, fiber optics, surveillance, IP telephony, and 24/7 field support across Ghana.'));
+  var br = mk('div', 'btn-row');
+  var b1 = mk('button', 'btn-primary', 'Explore Our Services'); b1.onclick = function() { window.BXT.go('services'); };
+  var b2 = mk('button', 'btn-light', 'Contact 24/7 Support Desk'); b2.onclick = function() { window.BXT.go('contact'); };
+  br.appendChild(b1); br.appendChild(b2); hl.appendChild(br);
 
-  var vCard = el('div', 'card-white');
-  vCard.appendChild(el('span', 'eyebrow', 'Our Aim & Multi-Vendor Partners'));
-  var aimTxt = el('p', '', DATA.aimText);
-  vCard.appendChild(aimTxt);
-  var tags = el('div', 'tags');
-  ['Cisco','IronPort','Bluecoat','Extreme','Cyberoam','VMware','HP','Dell','Fluke','Symantec'].forEach(function(v) {
-    tags.appendChild(el('span', 'tag', v));
+  var hc = mk('div', 'hero-card'), hiw = mk('div', 'hero-card-img-wrap'), himg = mk('img'), hcb = mk('div', 'hero-card-body');
+  himg.src = window.BXT.photo('1558494949-ef010cbdcc31');
+  hiw.appendChild(mk('span', 'hero-flash-pill', 'Enterprise Infrastructure')); hiw.appendChild(himg);
+  hcb.appendChild(mk('small', '', 'Multi-Vendor Certified Engineering'));
+  hcb.appendChild(mk('h3', '', 'High-Availability Data Centers & Multi-Vendor Networks'));
+  hcb.appendChild(mk('p', '', 'Design, configuration, troubleshooting, and 24/7 maintenance across Cisco, Microsoft Cloud, VMware, Dell, HP, Fluke, and Symantec.'));
+  hc.appendChild(hiw); hc.appendChild(hcb);
+  hg.appendChild(hl); hg.appendChild(hc); hero.appendChild(hg); pages.home.appendChild(hero);
+
+  // Flashing Vendor Logo Marquee
+  var vs = mk('div', 'vendor-strip'), mq = mk('div', 'marquee-track');
+  vs.appendChild(mk('div', 'vendor-strip-title', 'Multi-Vendor Infrastructure & Security Technologies We Deploy & Maintain'));
+  var vendors = [
+    { n: 'CISCO', c: '#049fd9', m: '|||||', k: 'net' }, { n: 'Microsoft Cloud', c: '#0078d4', m: 'MS', k: 'srv' },
+    { n: 'IronPort', c: '#0f172a', m: 'IP', k: 'sec' }, { n: 'BlueCoat', c: '#0284c7', m: 'BC', k: 'sec' },
+    { n: 'Extreme', c: '#4f46e5', m: 'EX', k: 'net' }, { n: 'Cyberoam', c: '#dc2626', m: 'CR', k: 'sec' },
+    { n: 'vmware', c: '#1e293b', m: 'VM', k: 'srv' }, { n: 'HP', c: '#0096d6', m: 'hp', k: 'srv' },
+    { n: 'DELL', c: '#007db8', m: 'DL', k: 'srv' }, { n: 'FLUKE networks', c: '#eab308', m: 'FN', k: 'net' },
+    { n: 'Symantec.', c: '#ca8a04', m: 'SY', k: 'sec' }
+  ];
+  window.BXT.vendors = vendors;
+  window.BXT.badge = function(v) {
+    var b = mk('div', 'logo-badge'), ic = mk('span', '', v.m), lb = mk('span', '', v.n);
+    ic.style.cssText = 'background:' + v.c + ';color:#fff;font-weight:900;font-size:11px;padding:4px 7px;border-radius:6px;';
+    lb.style.cssText = 'font-weight:900;font-size:14px;color:#0f172a;';
+    b.appendChild(ic); b.appendChild(lb); return b;
+  };
+  vendors.concat(vendors).forEach(function(v) { mq.appendChild(window.BXT.badge(v)); });
+  vs.appendChild(mq); pages.home.appendChild(vs);
+
+  // Home Stats & 3 Pillars
+  var hSec = mk('section', 'section'), sg = mk('div', 'stats-grid'), pg = mk('div', 'pillar-grid');
+  [['24/7','Customer Care & Field Team'],['11+','Global Tech Partners'],['100%','Certified Professionals'],['99.9%','Network Uptime Focus']].forEach(function(s) {
+    var d = mk('div'); d.appendChild(mk('div', 'stat-num', s[0])); d.appendChild(mk('div', 'stat-lbl', s[1])); sg.appendChild(d);
   });
-  vCard.appendChild(tags);
-  aL.appendChild(aHead); aL.appendChild(aTxt); aL.appendChild(objCard); aL.appendChild(vCard);
-
-  var aImg = el('img', 'about-img');
-  aImg.src = window.BXT.photo('1558494949-ef010cbdcc31');
-  ab.appendChild(aL); ab.appendChild(aImg);
-  r.aboutSec.appendChild(ab);
-
-  // Solutions Page
-  var sWrap = el('div', 'section');
-  var sTop = el('div');
-  sTop.style.textAlign = 'center';
-  sTop.appendChild(el('span', 'eyebrow', 'Core Capabilities'));
-  sTop.appendChild(el('h2', 'sec-title', 'IT Infrastructure, Cybersecurity & Digital Forensics'));
-  sWrap.appendChild(sTop);
-
-  var fBar = el('div', 'filter-row');
-  var grid = el('div', 'srv-grid');
-  var all = DATA.services;
-
-  function draw(cat) {
-    grid.innerHTML = '';
-    var list = cat === 'all' ? all : all.filter(function(s) { return s.category === cat; });
-    list.forEach(function(s) {
-      var c = el('div', 'srv-card');
-      var im = el('img');
-      im.src = window.BXT.photo(s.photoId || '1558494949-ef010cbdcc31');
-      var b = el('div', 'srv-body');
-      var t = el('div');
-      t.appendChild(el('h4', '', s.title));
-      t.appendChild(el('p', '', s.description));
-      b.appendChild(t);
-      b.appendChild(el('span', 'srv-link', 'Request Service ->'));
-      c.appendChild(im); c.appendChild(b);
-      c.onclick = function() {
-        iMsg.value = 'Service request regarding: ' + s.title;
-        window.BXT.showPage('contact');
-      };
-      grid.appendChild(c);
-    });
-  }
-
-  [{c:'all',l:'All IT Solutions'},{c:'network',l:'Data Center, Fiber & VoIP'},{c:'security',l:'Cybersecurity & CCTV'},{c:'forensics',l:'Data Recovery & Forensics'}].forEach(function(f, i) {
-    var btn = el('button', i === 0 ? 'f-btn active' : 'f-btn', f.l);
-    btn.onclick = function() {
-      Array.from(fBar.children).forEach(function(x) { x.className = 'f-btn'; });
-      btn.className = 'f-btn active';
-      draw(f.c);
-    };
-    fBar.appendChild(btn);
+  [
+    ['01 • Infrastructure','Network Cabling, Fiber Optics & Data Centers','High-bandwidth copper and glass-core fiber optic installations engineered to eliminate attenuation and maximize enterprise network speed.'],
+    ['02 • Cyber & Physical Security','Penetration Testing, CCTV & Access Control','Static/dynamic vulnerability testing alongside integrated video surveillance, intruder alarms, and real-time biometric time & attendance.'],
+    ['03 • Microsoft Cloud & Voice','Microsoft Cloud & IP Phone Systems (VoIP)','Microsoft 365 & Azure cloud collaboration, disaster recovery, and SIP-trunked hosted PBX systems that cut business call costs.']
+  ].forEach(function(p) {
+    var c = mk('div', 'pillar-card'); c.appendChild(mk('span', 'eyebrow', p[0])); c.appendChild(mk('h3', '', p[1])); c.appendChild(mk('p', '', p[2])); pg.appendChild(c);
   });
-  sWrap.appendChild(fBar); sWrap.appendChild(grid);
-  r.srvSec.appendChild(sWrap);
-  draw('all');
+  hSec.appendChild(sg); hSec.appendChild(pg); pages.home.appendChild(hSec);
 
-  // Contact & 24/7 Care Page
-  var cWrap = el('div', 'section');
-  var ban = el('div', 'banner-dark');
-  ban.appendChild(el('span', 'gold', '24/7 INCIDENT & FIELD RESPONSE'));
-  ban.appendChild(el('h2', '', '24/7 Customer Care & Rapid Field Engineering'));
-  var supTxt = el('p', '', DATA.supportText);
-  ban.appendChild(supTxt);
-  cWrap.appendChild(ban);
-
-  var cGrid = el('div', 'two-col');
-  var cLeft = el('div', 'card-white');
-  cLeft.appendChild(el('h3', '', 'Contact Our Accra Engineering Desk'));
-  var addrP = el('p', '', 'Location: ' + DATA.address);
-  var phP = el('p', '', 'Phone / WhatsApp: ' + DATA.phone);
-  var emP = el('p', '', 'Email: ' + DATA.email);
-  cLeft.appendChild(addrP); cLeft.appendChild(phP); cLeft.appendChild(emP);
-
-  var form = document.createElement('form');
-  form.className = 'card-white';
-  form.onsubmit = function(e) { e.preventDefault(); alert('Thank you! Our 24/7 Bit-Expert engineering team will contact you shortly.'); form.reset(); };
-  form.appendChild(el('h3', '', 'Submit Technical Request'));
-  var iName = el('input', 'input'); iName.placeholder = 'Your Name / Organization'; iName.required = true;
-  var iEmail = el('input', 'input'); iEmail.type = 'email'; iEmail.placeholder = 'Your Email Address'; iEmail.required = true;
-  var iMsg = el('textarea', 'input'); iMsg.rows = 4; iMsg.placeholder = 'Describe your data center, security, recovery, or forensics need...'; iMsg.required = true;
-  var sBtn = el('button', 'btn-primary', 'Send Technical Request'); sBtn.type = 'submit'; sBtn.style.width = '100%';
-  form.appendChild(iName); form.appendChild(iEmail); form.appendChild(iMsg); form.appendChild(sBtn);
-
-  cGrid.appendChild(cLeft); cGrid.appendChild(form);
-  cWrap.appendChild(cGrid);
-  r.contactSec.appendChild(cWrap);
-
-  r.root.appendChild(el('footer', 'footer', '© ' + new Date().getFullYear() + ' Bit-Expert Technology (bxtghana.com). Together We Make It Perfect.'));
-  window.BXT.showPage('home');
-
-  fetch('content.json').then(function(res) { return res.json(); }).then(function(d) {
-    if (d.heroBadge) r.badgeTxt.textContent = d.heroBadge;
-    if (d.heroTitle) r.h1.textContent = d.heroTitle;
-    if (d.heroSubtitle) r.sub.textContent = d.heroSubtitle;
-    if (d.aboutHeading) aHead.textContent = d.aboutHeading;
-    if (d.aboutText) aTxt.textContent = d.aboutText;
-    if (d.objectivesText) objTxt.textContent = d.objectivesText;
-    if (d.aimText) aimTxt.textContent = d.aimText;
-    if (d.supportText) supTxt.textContent = d.supportText;
-    if (d.address) addrP.textContent = 'Location: ' + d.address;
-    if (d.phone) phP.textContent = 'Phone / WhatsApp: ' + d.phone;
-    if (d.email) emP.textContent = 'Email: ' + d.email;
-    if (d.services) { all = d.services; draw('all'); }
-  }).catch(function() {});
+  root.appendChild(mk('footer', 'footer', '© 2026 Bit-Expert Technology (bxtghana.com). Together We Make It Perfect.'));
+  window.BXT.pages = pages;
 })();
