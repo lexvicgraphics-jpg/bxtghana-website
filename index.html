@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bit-Expert Technology | Enterprise Network, Security &amp; IT Solutions Ghana</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="nav.js"></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -18,12 +19,12 @@
 
   <nav class="nav">
     <div class="nav-in">
-      <button class="logo" data-tab="home"><span class="logo-mark"></span>BIT-EXPERT <span>TECHNOLOGY</span></button>
+      <button class="logo" onclick="showSection('home')"><span class="logo-mark"></span>BIT-EXPERT <span>TECHNOLOGY</span></button>
       <div class="nav-links">
-        <button id="btn-home" class="nav-btn active" data-tab="home">Home</button>
-        <button id="btn-about" class="nav-btn" data-tab="about">About Us</button>
-        <button id="btn-services" class="nav-btn" data-tab="services">Our Services</button>
-        <button id="btn-contact" class="nav-btn" data-tab="contact">24/7 Support &amp; Contact</button>
+        <button id="btn-home" class="nav-btn active" onclick="showSection('home')">Home</button>
+        <button id="btn-about" class="nav-btn" onclick="showSection('about')">About Us</button>
+        <button id="btn-services" class="nav-btn" onclick="showSection('services')">Our Services</button>
+        <button id="btn-contact" class="nav-btn" onclick="showSection('contact')">24/7 Support &amp; Contact</button>
       </div>
     </div>
   </nav>
@@ -38,8 +39,8 @@
           <h1>Bit-Expert is the Best Choice for All Network &amp; IT Services</h1>
           <p>Specializing in enterprise network infrastructure, data centers, cybersecurity &amp; penetration testing, fiber optics, surveillance, IP telephony, and 24/7 field support across Ghana.</p>
           <div class="btn-row">
-            <button class="btn-primary" data-tab="services">Explore Our Services</button>
-            <button class="btn-light" data-tab="contact">Contact 24/7 Support Desk</button>
+            <button class="btn-primary" onclick="showSection('services')">Explore Our Services</button>
+            <button class="btn-light" onclick="showSection('contact')">Contact 24/7 Support Desk</button>
           </div>
         </div>
         <div class="hero-card">
@@ -182,6 +183,3 @@
     </section>
   </div>
 
-  <footer class="footer">&copy; 2026 Bit-Expert Technology (bxtghana.com). Together We Make It Perfect.</footer>
-</body>
-</html>
