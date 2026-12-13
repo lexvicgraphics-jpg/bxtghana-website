@@ -3,31 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bit-Expert Technology | Enterprise IT, Data Center &amp; Cybersecurity Ghana</title>
+  <title>Bit-Expert Technology | Enterprise Network, Security &amp; IT Solutions Ghana</title>
   <link rel="stylesheet" href="style.css" />
   <script src="app.js" defer></script>
 </head>
 <body>
+
   <div class="topbar">
     <div class="topbar-in">
-      <span class="gold">TOGETHER WE MAKE IT PERFECT</span>
-      <span>24/7 NOC &amp; Field Engineering Desk &nbsp;|&nbsp; Accra, Ghana</span>
+      <span class="gold"><span class="live-dot"></span>TOGETHER WE MAKE IT PERFECT</span>
+      <span>24/7 Customer Care &amp; Rapid Field Engineering Desk &nbsp;|&nbsp; Accra, Ghana</span>
     </div>
   </div>
 
   <nav class="nav">
     <div class="nav-in">
-      <button class="logo" data-tab="home"><span class="logo-dot"></span>BIT-EXPERT <span>TECHNOLOGY</span></button>
+      <button class="logo" data-tab="home"><span class="logo-mark"></span>BIT-EXPERT <span>TECHNOLOGY</span></button>
       <div class="nav-links">
         <button id="btn-home" class="nav-btn active" data-tab="home">Home</button>
         <button id="btn-about" class="nav-btn" data-tab="about">About Us</button>
-        <button id="btn-services" class="nav-btn" data-tab="services">IT &amp; Cyber Solutions</button>
+        <button id="btn-services" class="nav-btn" data-tab="services">Our Services</button>
         <button id="btn-contact" class="nav-btn" data-tab="contact">24/7 Support &amp; Contact</button>
       </div>
     </div>
   </nav>
 
-  <!-- HOME -->
+  <!-- PAGE 1: HOME -->
   <div id="page-home" class="tab-page">
     <section class="hero">
       <img class="hero-bg" data-photo="1558494949-ef010cbdcc31" alt="Enterprise Data Center" />
@@ -35,85 +36,109 @@
         <div>
           <div class="badge">Together We Make It Perfect</div>
           <h1>Bit-Expert is the Best Choice for All Network &amp; IT Services</h1>
-          <p>Enterprise data center infrastructure, cybersecurity, digital forensics, data recovery, fiber optics, and 24/7 managed IT support across Ghana.</p>
+          <p>Specializing in enterprise network infrastructure, data centers, cybersecurity &amp; penetration testing, fiber optics, surveillance, IP telephony, and 24/7 field support across Ghana.</p>
           <div class="btn-row">
-            <button class="btn-primary" data-tab="services">Explore IT &amp; Cyber Solutions</button>
-            <button class="btn-light" data-tab="contact">Request Technical Assessment</button>
+            <button class="btn-primary" data-tab="services">Explore Our Services</button>
+            <button class="btn-light" data-tab="contact">Contact 24/7 Support Desk</button>
           </div>
         </div>
         <div class="hero-card">
-          <img data-photo="1573164713988-8665fc963095" alt="African IT Security Engineer" />
+          <div class="hero-card-img-wrap">
+            <span id="hero-slide-tag" class="hero-flash-pill">Enterprise Data Center</span>
+            <img id="hero-slide-img" data-photo="1573164713988-8665fc963095" alt="Bit-Expert Ghanaian IT Engineers" />
+          </div>
           <div class="hero-card-body">
-            <small>Data Center &bull; Cyber Defense &bull; Forensics</small>
-            <h3>Certified Ghanaian Network, Forensics &amp; Security Engineers</h3>
-            <p>Protecting enterprise servers, fiber backbones, and mission-critical data across Ghana.</p>
+            <small>Multi-Vendor Certified Engineering</small>
+            <h3 id="hero-slide-title">Certified Ghanaian IT, Network &amp; Security Specialists</h3>
+            <p id="hero-slide-desc">Design, configuration, troubleshooting, and 24/7 maintenance across Cisco, VMware, Dell, HP, Fluke, and Symantec.</p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Flashing Enterprise Network Partner Logos Strip -->
+    <div class="vendor-strip">
+      <div class="vendor-strip-title">Multi-Vendor Infrastructure &amp; Security Technologies We Deploy &amp; Maintain</div>
+      <div id="vendor-marquee" class="marquee-track"></div>
+    </div>
+
+    <!-- Animated Stats & Core Pillars -->
     <section class="section">
       <div class="stats-grid" id="stats-box">
-        <div><div class="stat-num" data-target="24" data-suffix="/7">24/7</div><div class="stat-lbl">Rapid Field Support</div></div>
-        <div><div class="stat-num" data-target="10" data-suffix="+">10+</div><div class="stat-lbl">Global Tech Vendors</div></div>
-        <div><div class="stat-num" data-target="100" data-suffix="%">100%</div><div class="stat-lbl">Certified Engineers</div></div>
-        <div><div class="stat-num" data-target="99" data-suffix=".9%">99.9%</div><div class="stat-lbl">Data Center Uptime</div></div>
+        <div><div class="stat-num" data-target="24" data-suffix="/7">24/7</div><div class="stat-lbl">Customer Care &amp; Field Team</div></div>
+        <div><div class="stat-num" data-target="10" data-suffix="+">10+</div><div class="stat-lbl">Global Network Vendors</div></div>
+        <div><div class="stat-num" data-target="100" data-suffix="%">100%</div><div class="stat-lbl">Certified Professionals</div></div>
+        <div><div class="stat-num" data-target="99" data-suffix=".9%">99.9%</div><div class="stat-lbl">Network Uptime Focus</div></div>
+      </div>
+
+      <div class="pillar-grid">
+        <div class="pillar-card">
+          <span class="eyebrow">01 &bull; Infrastructure</span>
+          <h3>Network Cabling, Fiber Optics &amp; Data Centers</h3>
+          <p>High-bandwidth copper and glass-core fiber optic installations engineered to eliminate attenuation and maximize enterprise network speed.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="eyebrow">02 &bull; Cyber &amp; Physical Security</span>
+          <h3>Penetration Testing, CCTV &amp; Access Control</h3>
+          <p>Static/dynamic vulnerability testing alongside integrated video surveillance, intruder alarms, and real-time biometric time &amp; attendance.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="eyebrow">03 &bull; Cloud &amp; Communications</span>
+          <h3>Cloud Solutions &amp; IP Phone Systems (VoIP)</h3>
+          <p>Secure on/off-premises cloud collaboration, disaster recovery, and SIP-trunked hosted PBX systems that cut business call costs.</p>
+        </div>
       </div>
     </section>
   </div>
 
-  <!-- ABOUT US -->
+  <!-- PAGE 2: ABOUT US -->
   <div id="page-about" class="tab-page" style="display:none;">
     <section class="section two-col">
       <div>
         <span class="eyebrow">Company History</span>
-        <h2 class="sec-title">Certified IT &amp; Cybersecurity Engineers in Ghana</h2>
-        <p>Bit-Expert Technology is a premier Ghanaian IT infrastructure and cybersecurity company specializing in enterprise network engineering, data center deployment, business support, and hardware logistics. Managed and run by certified professionals with deep field experience, we guarantee complete client satisfaction on every contract.</p>
+        <h2 class="sec-title">Registered &amp; Certified Professionals in Ghana</h2>
+        <p>Bit-Expert Technology is a company registered under the laws of Ghana, specializing in business support services and logistics supply services. Managed and run by certified professionals with relevant training and rich, varied experience relating to our areas of expertise, clients are assured of complete job satisfaction after the execution of any contract awarded to Bit-Expert Technology.</p>
         <div class="card-white">
           <h3>Our Objectives</h3>
-          <p>Bit-Expert Technology is dedicated to supplying and deploying enterprise-grade network hardware and security systems. We consider our reputation to be our foremost asset—maintained by ensuring continuous uptime and client satisfaction.</p>
+          <p style="margin-top:8px;">Bit-Expert Technology is dedicated to providing high-quality network devices. At Bit-Expert Technology, we consider our reputation to be our foremost asset—maintained by ensuring continuous customer satisfaction from our job delivery.</p>
         </div>
         <div class="card-white">
           <span class="eyebrow">Our Aim &amp; Multi-Vendor Partners</span>
-          <p>Bit-Expert focuses on designing, implementing, securing, and maintaining mission-critical IT and network infrastructures across leading global platforms:</p>
-          <div class="tags">
-            <span class="tag">Cisco</span><span class="tag">IronPort</span><span class="tag">Bluecoat</span>
-            <span class="tag">Extreme</span><span class="tag">Cyberoam</span><span class="tag">VMware</span>
-            <span class="tag">HP</span><span class="tag">Dell</span><span class="tag">Fluke</span><span class="tag">Symantec</span>
-          </div>
+          <p style="margin-top:8px;">Bit-Expert focuses on implementing and supporting IT and network infrastructures—providing design reviews, network and security design, configurations, operation, troubleshooting, and maintenance across leading global vendors:</p>
+          <div id="about-vendor-logos" class="vendor-grid"></div>
         </div>
       </div>
-      <img class="about-img" data-photo="1558494949-ef010cbdcc31" alt="Server Rack Infrastructure" />
+      <img class="about-img" data-photo="1558494949-ef010cbdcc31" alt="Enterprise Server Rack Infrastructure" />
     </section>
   </div>
 
-  <!-- SOLUTIONS -->
+  <!-- PAGE 3: OUR SERVICES (Strictly Your Outlined Documentation) -->
   <div id="page-services" class="tab-page" style="display:none;">
     <section class="section">
       <div style="text-align:center;">
-        <span class="eyebrow">Core Capabilities</span>
-        <h2 class="sec-title">IT Infrastructure, Cybersecurity &amp; Digital Forensics</h2>
+        <span class="eyebrow">Together We Make It Perfect</span>
+        <h2 class="sec-title">Our Enterprise Network, Security &amp; IT Services</h2>
       </div>
       <div id="filter-bar" class="filter-row"></div>
       <div id="srv-grid" class="srv-grid"></div>
     </section>
   </div>
 
-  <!-- CONTACT & 24/7 SUPPORT -->
+  <!-- PAGE 4: 24/7 SUPPORT & CONTACT -->
   <div id="page-contact" class="tab-page" style="display:none;">
     <section class="section">
       <div class="banner-dark">
-        <span class="gold">24/7 INCIDENT &amp; FIELD RESPONSE</span>
-        <h2>24/7 Customer Care &amp; Rapid Field Engineering</h2>
-        <p>Bit-Expert provides a twenty-four (24) hour, seven (7) days a week customer care and rapid field engineering response desk to resolve technical incidents immediately and keep your business operations uninterrupted.</p>
+        <span class="gold">CUSTOMER SERVICES &amp; CARE</span>
+        <h2>24/7 Customer Care &amp; Rapid Field Team Response</h2>
+        <p>Bit-Expert provides a twenty-four (24) hour, seven (7) days a week customer care service where all complaints are lodged for quick response by the field team—putting everything in place to keep your business workflow running smoothly.</p>
       </div>
       <div class="two-col">
         <div class="card-white">
-          <h3>Contact Our Accra Engineering Desk</h3>
-          <p style="margin-top:12px;"><strong>Location:</strong> Accra, Ghana</p>
-          <p><strong>Phone / WhatsApp:</strong> +233 XX XXX XXXX</p>
-          <p><strong>Email:</strong> info@bxtghana.com</p>
-          <p><strong>Support Hours:</strong> 24 Hours / 7 Days a Week</p>
+          <h3>Contact Bit-Expert Technology</h3>
+          <p style="margin-top:14px;"><strong>Location:</strong> Accra, Ghana</p>
+          <p style="margin-top:8px;"><strong>Phone / WhatsApp:</strong> +233 XX XXX XXXX</p>
+          <p style="margin-top:8px;"><strong>Email:</strong> info@bxtghana.com</p>
+          <p style="margin-top:8px;"><strong>Customer Care Desk:</strong> Open 24 Hours / 7 Days a Week</p>
         </div>
         <div id="contact-form-slot" class="card-white"></div>
       </div>
