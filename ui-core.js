@@ -7,13 +7,15 @@ window.SITE = {};
 
   var app = document.getElementById('app');
 
+  // Top Utility Strip
   var top = mk('div', 'top-strip'), topIn = mk('div', 'top-in');
   var sTag = mk('span', 'sea-tag editable'); sTag.appendChild(mk('span', 'live-dot'));
   sTag.appendChild(document.createTextNode('ENTERPRISE IT, MICROSOFT CLOUD & CYBERSECURITY'));
   topIn.appendChild(sTag);
-  topIn.appendChild(mk('span', 'editable', '24/7 NOC Operations & Rapid Field Desk • Accra, Ghana'));
+  topIn.appendChild(mk('span', 'editable', '24/7 NOC Operations & Field Support • Accra, Ghana'));
   top.appendChild(topIn); app.appendChild(top);
 
+  // Sea Blue Brand Navbar
   var nav = mk('nav', 'nav'), ni = mk('div', 'nav-in');
   var brand = mk('button', 'brand');
   brand.appendChild(mk('span', 'brand-mark', 'BX'));
@@ -41,22 +43,21 @@ window.SITE = {};
   };
   brand.onclick = function() { window.SITE.go('home'); };
 
-  // Centered Hero: Text + Buttons First, Real NOC & Cyber Room Flashing Beneath
+  // Well-Organized Centered Hero + Flashing NOC, Data Center & Cyber Defense Showcase Beneath Buttons
   var hero = mk('section', 'hero'), hg = mk('div', 'hero-grid'), hl = mk('div');
   hl.appendChild(mk('span', 'eyebrow editable', 'TRUSTED ENTERPRISE SYSTEMS INTEGRATION'));
-  hl.appendChild(mk('h1', 'editable', 'Technology Infrastructure Built for Reliability, Security & Growth.'));
-  hl.appendChild(mk('p', 'editable', 'We engineer fault-tolerant enterprise networks, Microsoft Cloud environments, offensive cybersecurity defenses, and 24/7 NOC support systems that keep ambitious organizations running without interruption.'));
+  hl.appendChild(mk('h1', 'editable', 'Enterprise Infrastructure Built for Reliability, Security & Scale.'));
+  hl.appendChild(mk('p', 'editable', 'We architect resilient corporate networks, Microsoft Cloud ecosystems, zero-trust cybersecurity defenses, and 24/7 NOC support operations across Ghana.'));
   var cRow = mk('div', 'cta-row');
   var c1 = mk('button', 'btn-sea', 'Explore All Services →'); c1.onclick = function() { window.SITE.go('services'); };
   var c2 = mk('button', 'btn-outline', 'Schedule a Briefing'); c2.onclick = function() { window.SITE.go('contact'); };
   cRow.appendChild(c1); cRow.appendChild(c2);
   hl.appendChild(cRow);
 
-  // Real NOC Command Room, Enterprise Server Racks & Cyber Security SOC Flashing Slides
   var slides = [
-    { id: '1551288049-bebda4e38f71', tag: '● LIVE 24/7 NOC COMMAND ROOM', title: '24/7 Network Operations Center & Real-Time Telemetry', sub: 'Continuous infrastructure monitoring, fault detection, and rapid field engineer dispatch.' },
-    { id: '1558494949-ef010cbdcc31', tag: '● ENTERPRISE DATA CENTER', title: 'High-Availability Server Racks & Cloud Architecture', sub: 'Mission-critical Cisco, VMware, Dell, HP, and Microsoft Azure server deployments.' },
-    { id: '1550751827-4bd374c3f58b', tag: '● CYBERSECURITY OPERATIONS', title: 'Cyber Defense Room & Penetration Testing Lab', sub: 'Zero-trust firewall hardening, vulnerability audits, and active threat containment.' }
+    { id: '1551288049-bebda4e38f71', tag: '● 24/7 NOC COMMAND CENTER', title: 'Live Network Operations & Real-Time Telemetry', sub: 'Continuous infrastructure monitoring, fault isolation, and rapid field engineer dispatch.' },
+    { id: '1558494949-ef010cbdcc31', tag: '● ENTERPRISE DATA CENTER', title: 'High-Availability Server Racks & Hybrid Cloud', sub: 'Mission-critical Cisco, VMware, Dell, HP, and Microsoft Azure server deployments.' },
+    { id: '1526374965328-7f61d4dc18c5', tag: '● CYBERSECURITY OPERATIONS', title: 'Cyber Defense Lab & Penetration Testing', sub: 'Zero-trust firewall hardening, vulnerability audits, and active threat containment.' }
   ];
   var frame = mk('div', 'hero-frame'), fBadge = mk('span', 'hero-flash-badge', slides[0].tag), himg = mk('img'), hcap = mk('div', 'hero-caption');
   himg.src = window.SITE.photo(slides[0].id);
@@ -78,7 +79,7 @@ window.SITE = {};
     }, 300);
   }, 4000);
 
-  // Flashing Enterprise Vendor Logos Strip on Home Page
+  // Certified Vendor Logos Strip
   var vBar = mk('div', 'vendor-bar'), vTrack = mk('div', 'vendor-track');
   vBar.appendChild(mk('div', 'vendor-label editable', 'CERTIFIED MULTI-VENDOR TECHNOLOGIES WE DEPLOY & MAINTAIN'));
   var vendors = [
@@ -94,9 +95,9 @@ window.SITE = {};
   });
   vBar.appendChild(vTrack); pages.home.appendChild(vBar);
 
-  // Metrics + Featured Services on Home Page
+  // Clean Executive Metrics + 2 Featured Solution Cards (Updated Cloud & Cyber Photos)
   var sWhite = mk('section', 'sec-white'), wrap = mk('div', 'wrap'), sRow = mk('div', 'stats-row');
-  [['24/7','Network Uptime & NOC Support'],['99.99%','Infrastructure Availability'],['100%','Certified IT Engineers'],['<15 Min','Rapid Incident Escalation']].forEach(function(st) {
+  [['24/7','NOC & Rapid Field Support'],['99.99%','Infrastructure Availability'],['100%','Certified Engineers'],['<15 Min','Incident Response SLA']].forEach(function(st) {
     var c = mk('div', 'stat-card');
     c.appendChild(mk('div', 'stat-num editable', st[0]));
     c.appendChild(mk('div', 'stat-lbl editable', st[1]));
@@ -111,8 +112,8 @@ window.SITE = {};
 
   var featGrid = mk('div', 'srv-grid');
   [
-    { tag: 'Microsoft Cloud', id: '1451187580459-43490279c0fa', t: 'Microsoft Cloud & Modern Workplace', d: 'Accelerate team productivity with secure Microsoft 365 migrations, Azure cloud hosting, and automated disaster recovery.' },
-    { tag: 'Cyber Defense', id: '1550751827-4bd374c3f58b', t: 'Offensive Cybersecurity & Penetration Testing', d: 'Uncover and eliminate security vulnerabilities before attackers strike with deep penetration audits and zero-trust firewalls.' }
+    { tag: 'Microsoft Cloud', id: '1451187580459-43490279c0fa', t: 'Microsoft Cloud & Hybrid Infrastructure', d: 'Accelerate enterprise agility with secure Microsoft 365 migrations, Azure cloud hosting, and geo-redundant disaster recovery.' },
+    { tag: 'Cyber Defense', id: '1526374965328-7f61d4dc18c5', t: 'Offensive Cybersecurity & Penetration Testing', d: 'Uncover and eliminate security vulnerabilities before attackers strike with deep penetration audits and zero-trust firewalls.' }
   ].forEach(function(item) {
     var card = mk('div', 'srv-card'), iw = mk('div', 'srv-img-wrap'), im = mk('img'), bd = mk('div', 'srv-body');
     im.src = window.SITE.photo(item.id); iw.appendChild(im); iw.appendChild(mk('span', 'srv-pill editable', item.tag));
