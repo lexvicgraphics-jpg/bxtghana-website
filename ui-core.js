@@ -120,7 +120,7 @@ window.SITE = {};
   });
   vBar.appendChild(vTrack); pages.home.appendChild(vBar);
 
-  var sWhite = mk('section', 'sec-white'), wrap = mk('div', 'wrap'), sRow = mk('div', 'stats-row reveal');
+  var sWhite = mk('section', 'sec-white'), wrap = mk('div', 'wrap'), sRow = mk('div', 'stats-row reveal visible');
   [{n:'24/7',l:'NOC & Rapid Field Support'},{n:'99.99%',l:'Infrastructure Availability'},{n:'100%',l:'Certified Engineers'},{n:'<15 Min',l:'Incident Response SLA'}].forEach(function(st) {
     var c = mk('div', 'stat-card');
     c.appendChild(mk('div', 'stat-num editable', st.n));
@@ -129,12 +129,12 @@ window.SITE = {};
   });
   wrap.appendChild(sRow);
 
-  var featHead = mk('div', 'reveal'); featHead.style.textAlign = 'center';
+  var featHead = mk('div', 'reveal visible'); featHead.style.textAlign = 'center';
   featHead.appendChild(mk('span', 'eyebrow editable', 'CORE ENTERPRISE CAPABILITIES'));
   var fh2 = mk('h2', 'editable', 'Solutions Engineered to Keep Your Business Ahead'); fh2.style.cssText = 'font-size:34px;font-weight:900;color:#0f172a;margin-bottom:10px;';
   featHead.appendChild(fh2); wrap.appendChild(featHead);
 
-  var featGrid = mk('div', 'srv-grid reveal');
+  var featGrid = mk('div', 'srv-grid reveal visible');
   [
     { tag: 'Microsoft Cloud', id: '1563986768609-322da13575f3', t: 'Microsoft Cloud & Hybrid Infrastructure', d: 'Accelerate enterprise agility with secure Microsoft 365 migrations, Azure cloud hosting, and geo-redundant disaster recovery.' },
     { tag: 'Offensive Cybersecurity', id: '1550751827-4bd374c3f58b', t: 'Offensive Cybersecurity & Penetration Testing', d: 'Uncover and eliminate security vulnerabilities before attackers strike with red-team penetration audits and zero-trust firewalls.' }
@@ -147,5 +147,5 @@ window.SITE = {};
   });
   wrap.appendChild(featGrid); sWhite.appendChild(wrap); pages.home.appendChild(sWhite);
 
-  var revObs = new IntersectionObserver(function(entries) {
-    entries.forEach(function(en) { if (en.isIntersecting) en.target.classList.add('visible'); });
+  var eBar = mk('div', 'edit-bar');
+  eBar.appendChild(mk('span', '', 'Page Builder: Click text to edit'));
