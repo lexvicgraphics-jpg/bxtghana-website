@@ -1,0 +1,21 @@
+---
+
+### File 2 of 4: `content.json`
+**Save inside:** `bxtghana-website` (Main folder)
+
+```json
+{
+  "heroBadge": "Together We Make It Perfect",
+  "heroTitle": "Bit-Expert is the Best Choice for All Network Services",
+  "heroSubtitle": "Certified IT infrastructure, cybersecurity, fiber optics, surveillance, and enterprise consulting solutions across Ghana.",
+  "aboutHeading": "Registered & Certified Professionals in Ghana",
+  "aboutText": "Bit-Expert Technology is a company registered under the laws of Ghana. It specializes in business support services and logistics supply services. Managed and run by certified professionals with relevant training and rich, varied experience, we assure clients of complete job satisfaction after the execution of any contract.",
+  "objectivesText": "Bit-Expert Technology is dedicated to providing high-quality network devices. We consider our reputation to be our foremost asset, maintained by ensuring continuous customer satisfaction from our job delivery.",
+  "aimText": "Bit-Expert provides consulting services focused on implementing and supporting IT and network infrastructures—including design reviews, network and security design, configurations, operation, troubleshooting, and maintenance across leading vendors.",
+  "supportText": "Bit-Expert provides a twenty-four (24) hour, seven (7) days a week customer care service where all complaints are lodged for quick response by the field team to keep your business flowing smoothly.",
+  "address": "Accra, Ghana",
+  "phone": "+233 XX XXX XXXX",
+  "email": "info@bxtghana.com",
+  "services": [
+    {
+      "title": "Security & Surveillance Systems",
