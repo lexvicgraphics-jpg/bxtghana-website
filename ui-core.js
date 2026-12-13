@@ -1,21 +1,19 @@
 window.SITE = {};
 (function() {
   var base = atob('aHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLQ==');
-  window.SITE.photo = function(id) { return base + id + '?auto=format&fit=crop&w=1100&q=85'; };
+  window.SITE.photo = function(id) { return base + id + '?auto=format&fit=crop&w=1200&q=85'; };
   function mk(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
   window.SITE.mk = mk;
 
   var app = document.getElementById('app');
 
-  // Top Utility Strip
   var top = mk('div', 'top-strip'), topIn = mk('div', 'top-in');
   var sTag = mk('span', 'sea-tag editable'); sTag.appendChild(mk('span', 'live-dot'));
   sTag.appendChild(document.createTextNode('ENTERPRISE IT, MICROSOFT CLOUD & CYBERSECURITY'));
   topIn.appendChild(sTag);
-  topIn.appendChild(mk('span', 'editable', '24/7 Operations & Rapid Field Desk • Accra, Ghana'));
+  topIn.appendChild(mk('span', 'editable', '24/7 NOC Operations & Rapid Field Desk • Accra, Ghana'));
   top.appendChild(topIn); app.appendChild(top);
 
-  // Sea Blue Brand Navbar
   var nav = mk('nav', 'nav'), ni = mk('div', 'nav-in');
   var brand = mk('button', 'brand');
   brand.appendChild(mk('span', 'brand-mark', 'BX'));
@@ -43,21 +41,22 @@ window.SITE = {};
   };
   brand.onclick = function() { window.SITE.go('home'); };
 
-  // Split Hero with Flashing Black/African IT Engineers (Zero White Models)
+  // Centered Hero: Text + Buttons First, Real NOC & Cyber Room Flashing Beneath
   var hero = mk('section', 'hero'), hg = mk('div', 'hero-grid'), hl = mk('div');
   hl.appendChild(mk('span', 'eyebrow editable', 'TRUSTED ENTERPRISE SYSTEMS INTEGRATION'));
   hl.appendChild(mk('h1', 'editable', 'Technology Infrastructure Built for Reliability, Security & Growth.'));
-  hl.appendChild(mk('p', 'editable', 'We engineer fault-tolerant enterprise networks, Microsoft Cloud environments, offensive cybersecurity defenses, and 24/7 IT support systems that keep ambitious organizations running without interruption.'));
+  hl.appendChild(mk('p', 'editable', 'We engineer fault-tolerant enterprise networks, Microsoft Cloud environments, offensive cybersecurity defenses, and 24/7 NOC support systems that keep ambitious organizations running without interruption.'));
   var cRow = mk('div', 'cta-row');
   var c1 = mk('button', 'btn-sea', 'Explore All Services →'); c1.onclick = function() { window.SITE.go('services'); };
   var c2 = mk('button', 'btn-outline', 'Schedule a Briefing'); c2.onclick = function() { window.SITE.go('contact'); };
   cRow.appendChild(c1); cRow.appendChild(c2);
   hl.appendChild(cRow);
 
+  // Real NOC Command Room, Enterprise Server Racks & Cyber Security SOC Flashing Slides
   var slides = [
-    { id: '1573164713988-8665fc963095', tag: 'Certified Engineers', title: 'Enterprise Network & Data Center Specialists', sub: 'Hands-on architecture, configuration, and 24/7 SLA engineering across Ghana.' },
-    { id: '1531482615713-2afd69097998', tag: 'Microsoft Cloud & NOC', title: 'Cloud Modernization & Systems Operations', sub: 'Seamless Microsoft Azure, Microsoft 365, and hybrid server deployments.' },
-    { id: '1573496359142-b8d87734a5a2', tag: 'Cyber Defense Team', title: 'Proactive Cybersecurity & Threat Protection', sub: 'Vulnerability assessments, penetration testing, and zero-trust security.' }
+    { id: '1551288049-bebda4e38f71', tag: '● LIVE 24/7 NOC COMMAND ROOM', title: '24/7 Network Operations Center & Real-Time Telemetry', sub: 'Continuous infrastructure monitoring, fault detection, and rapid field engineer dispatch.' },
+    { id: '1558494949-ef010cbdcc31', tag: '● ENTERPRISE DATA CENTER', title: 'High-Availability Server Racks & Cloud Architecture', sub: 'Mission-critical Cisco, VMware, Dell, HP, and Microsoft Azure server deployments.' },
+    { id: '1550751827-4bd374c3f58b', tag: '● CYBERSECURITY OPERATIONS', title: 'Cyber Defense Room & Penetration Testing Lab', sub: 'Zero-trust firewall hardening, vulnerability audits, and active threat containment.' }
   ];
   var frame = mk('div', 'hero-frame'), fBadge = mk('span', 'hero-flash-badge', slides[0].tag), himg = mk('img'), hcap = mk('div', 'hero-caption');
   himg.src = window.SITE.photo(slides[0].id);
@@ -77,7 +76,7 @@ window.SITE = {};
       hSub.textContent = slides[sIdx].sub;
       himg.style.opacity = '1';
     }, 300);
-  }, 4500);
+  }, 4000);
 
   // Flashing Enterprise Vendor Logos Strip on Home Page
   var vBar = mk('div', 'vendor-bar'), vTrack = mk('div', 'vendor-track');
@@ -95,9 +94,9 @@ window.SITE = {};
   });
   vBar.appendChild(vTrack); pages.home.appendChild(vBar);
 
-  // Instant-Loading Metrics + Featured Services on Home Page
+  // Metrics + Featured Services on Home Page
   var sWhite = mk('section', 'sec-white'), wrap = mk('div', 'wrap'), sRow = mk('div', 'stats-row');
-  [['24/7','Network Uptime & Field Support'],['99.99%','Infrastructure Availability'],['100%','Certified IT Engineers'],['<15 Min','Rapid Incident Escalation']].forEach(function(st) {
+  [['24/7','Network Uptime & NOC Support'],['99.99%','Infrastructure Availability'],['100%','Certified IT Engineers'],['<15 Min','Rapid Incident Escalation']].forEach(function(st) {
     var c = mk('div', 'stat-card');
     c.appendChild(mk('div', 'stat-num editable', st[0]));
     c.appendChild(mk('div', 'stat-lbl editable', st[1]));
@@ -112,8 +111,8 @@ window.SITE = {};
 
   var featGrid = mk('div', 'srv-grid');
   [
-    { tag: 'Microsoft Cloud', id: '1531482615713-2afd69097998', t: 'Microsoft Cloud & Modern Workplace', d: 'Accelerate team productivity with secure Microsoft 365 migrations, Azure cloud hosting, and automated disaster recovery.' },
-    { tag: 'Cyber Defense', id: '1573496359142-b8d87734a5a2', t: 'Offensive Cybersecurity & Penetration Testing', d: 'Uncover and eliminate security vulnerabilities before attackers strike with deep penetration audits and zero-trust firewalls.' }
+    { tag: 'Microsoft Cloud', id: '1451187580459-43490279c0fa', t: 'Microsoft Cloud & Modern Workplace', d: 'Accelerate team productivity with secure Microsoft 365 migrations, Azure cloud hosting, and automated disaster recovery.' },
+    { tag: 'Cyber Defense', id: '1550751827-4bd374c3f58b', t: 'Offensive Cybersecurity & Penetration Testing', d: 'Uncover and eliminate security vulnerabilities before attackers strike with deep penetration audits and zero-trust firewalls.' }
   ].forEach(function(item) {
     var card = mk('div', 'srv-card'), iw = mk('div', 'srv-img-wrap'), im = mk('img'), bd = mk('div', 'srv-body');
     im.src = window.SITE.photo(item.id); iw.appendChild(im); iw.appendChild(mk('span', 'srv-pill editable', item.tag));
