@@ -7,16 +7,18 @@ window.SITE = {};
 
   var app = document.getElementById('app');
 
-  // Top Institutional Utility Bar
+  // Top Utility Strip
   var top = mk('div', 'top-strip'), topIn = mk('div', 'top-in');
-  topIn.appendChild(mk('span', 'crimson-tag editable', 'ENTERPRISE IT, CLOUD & CYBERSECURITY SOLUTIONS'));
-  topIn.appendChild(mk('span', 'editable', '24/7 Operations & Client Support Desk • Accra, Ghana'));
+  var sTag = mk('span', 'sea-tag editable'); sTag.appendChild(mk('span', 'live-dot'));
+  sTag.appendChild(document.createTextNode('ENTERPRISE IT, MICROSOFT CLOUD & CYBERSECURITY'));
+  topIn.appendChild(sTag);
+  topIn.appendChild(mk('span', 'editable', '24/7 Operations & Rapid Field Desk • Accra, Ghana'));
   top.appendChild(topIn); app.appendChild(top);
 
-  // Crisp White Corporate Navbar
+  // Sea Blue Brand Navbar
   var nav = mk('nav', 'nav'), ni = mk('div', 'nav-in');
   var brand = mk('button', 'brand');
-  brand.appendChild(mk('span', 'brand-flag'));
+  brand.appendChild(mk('span', 'brand-mark', 'BX'));
   var bTxt = mk('span', 'editable', 'BIT-EXPERT '); bTxt.appendChild(mk('span', '', 'TECHNOLOGY'));
   brand.appendChild(bTxt);
 
@@ -41,27 +43,61 @@ window.SITE = {};
   };
   brand.onclick = function() { window.SITE.go('home'); };
 
-  // Bank of America Style Clean Split Hero
+  // Split Hero with Flashing Black/African IT Engineers (Zero White Models)
   var hero = mk('section', 'hero'), hg = mk('div', 'hero-grid'), hl = mk('div');
   hl.appendChild(mk('span', 'eyebrow editable', 'TRUSTED ENTERPRISE SYSTEMS INTEGRATION'));
   hl.appendChild(mk('h1', 'editable', 'Technology Infrastructure Built for Reliability, Security & Growth.'));
-  hl.appendChild(mk('p', 'editable', 'We design, deploy, and manage mission-critical enterprise networks, Microsoft Cloud environments, cybersecurity defenses, and 24/7 IT support systems for organizations across Ghana.'));
+  hl.appendChild(mk('p', 'editable', 'We engineer fault-tolerant enterprise networks, Microsoft Cloud environments, offensive cybersecurity defenses, and 24/7 IT support systems that keep ambitious organizations running without interruption.'));
   var cRow = mk('div', 'cta-row');
-  var c1 = mk('button', 'btn-navy', 'Explore All Services →'); c1.onclick = function() { window.SITE.go('services'); };
+  var c1 = mk('button', 'btn-sea', 'Explore All Services →'); c1.onclick = function() { window.SITE.go('services'); };
   var c2 = mk('button', 'btn-outline', 'Schedule a Briefing'); c2.onclick = function() { window.SITE.go('contact'); };
   cRow.appendChild(c1); cRow.appendChild(c2);
   hl.appendChild(cRow);
 
-  var frame = mk('div', 'hero-frame'), himg = mk('img'), hcap = mk('div', 'hero-caption');
-  himg.src = window.SITE.photo('1558494949-ef010cbdcc31');
-  hcap.appendChild(mk('strong', 'editable', 'Enterprise Data Center & Cloud Architecture'));
-  hcap.appendChild(mk('span', 'editable', 'Certified engineering across Cisco, Microsoft Azure, VMware, Dell, HP, and Symantec.'));
-  frame.appendChild(himg); frame.appendChild(hcap);
+  var slides = [
+    { id: '1573164713988-8665fc963095', tag: 'Certified Engineers', title: 'Enterprise Network & Data Center Specialists', sub: 'Hands-on architecture, configuration, and 24/7 SLA engineering across Ghana.' },
+    { id: '1531482615713-2afd69097998', tag: 'Microsoft Cloud & NOC', title: 'Cloud Modernization & Systems Operations', sub: 'Seamless Microsoft Azure, Microsoft 365, and hybrid server deployments.' },
+    { id: '1573496359142-b8d87734a5a2', tag: 'Cyber Defense Team', title: 'Proactive Cybersecurity & Threat Protection', sub: 'Vulnerability assessments, penetration testing, and zero-trust security.' }
+  ];
+  var frame = mk('div', 'hero-frame'), fBadge = mk('span', 'hero-flash-badge', slides[0].tag), himg = mk('img'), hcap = mk('div', 'hero-caption');
+  himg.src = window.SITE.photo(slides[0].id);
+  var hTitle = mk('strong', 'editable', slides[0].title), hSub = mk('span', 'editable', slides[0].sub);
+  hcap.appendChild(hTitle); hcap.appendChild(hSub);
+  frame.appendChild(fBadge); frame.appendChild(himg); frame.appendChild(hcap);
   hg.appendChild(hl); hg.appendChild(frame); hero.appendChild(hg); pages.home.appendChild(hero);
 
-  // Home Section 2: Metrics + Featured Illustrated Services Preview
+  var sIdx = 0;
+  setInterval(function() {
+    sIdx = (sIdx + 1) % slides.length;
+    himg.style.opacity = '0.25';
+    setTimeout(function() {
+      himg.src = window.SITE.photo(slides[sIdx].id);
+      fBadge.textContent = slides[sIdx].tag;
+      hTitle.textContent = slides[sIdx].title;
+      hSub.textContent = slides[sIdx].sub;
+      himg.style.opacity = '1';
+    }, 300);
+  }, 4500);
+
+  // Flashing Enterprise Vendor Logos Strip on Home Page
+  var vBar = mk('div', 'vendor-bar'), vTrack = mk('div', 'vendor-track');
+  vBar.appendChild(mk('div', 'vendor-label editable', 'CERTIFIED MULTI-VENDOR TECHNOLOGIES WE DEPLOY & MAINTAIN'));
+  var vendors = [
+    ['CISCO','#049fd9','|||||'],['Microsoft Cloud','#0078d4','MS'],['VMware','#1e293b','VM'],['DELL','#007db8','DL'],
+    ['HP Enterprise','#0096d6','HP'],['FLUKE Networks','#eab308','FN'],['Symantec','#ca8a04','SY'],['Extreme','#4f46e5','EX'],
+    ['IronPort','#0f172a','IP'],['BlueCoat','#0284c7','BC'],['Cyberoam','#dc2626','CR']
+  ];
+  vendors.concat(vendors).forEach(function(v) {
+    var c = mk('div', 'v-card'), ic = mk('span', '', v[2]), nm = mk('strong', '', v[0]);
+    ic.style.cssText = 'background:' + v[1] + ';color:#fff;font-size:10px;font-weight:900;padding:3px 7px;border-radius:5px;';
+    nm.style.cssText = 'color:#0f172a;font-size:14px;font-weight:800;';
+    c.appendChild(ic); c.appendChild(nm); vTrack.appendChild(c);
+  });
+  vBar.appendChild(vTrack); pages.home.appendChild(vBar);
+
+  // Instant-Loading Metrics + Featured Services on Home Page
   var sWhite = mk('section', 'sec-white'), wrap = mk('div', 'wrap'), sRow = mk('div', 'stats-row');
-  [['99.99%','Network Uptime Focus'],['24/7','Operations & Field Support'],['100%','Certified Engineers'],['<15 Min','Rapid Incident Escalation']].forEach(function(st) {
+  [['24/7','Network Uptime & Field Support'],['99.99%','Infrastructure Availability'],['100%','Certified IT Engineers'],['<15 Min','Rapid Incident Escalation']].forEach(function(st) {
     var c = mk('div', 'stat-card');
     c.appendChild(mk('div', 'stat-num editable', st[0]));
     c.appendChild(mk('div', 'stat-lbl editable', st[1]));
@@ -70,20 +106,19 @@ window.SITE = {};
   wrap.appendChild(sRow);
 
   var featHead = mk('div', ''); featHead.style.textAlign = 'center';
-  featHead.appendChild(mk('span', 'eyebrow editable', 'CORE SERVICE AREAS'));
-  var fh2 = mk('h2', 'editable', 'How We Power Modern Organizations'); fh2.style.cssText = 'font-size:34px;font-weight:800;color:#012169;margin-bottom:10px;';
-  featHead.appendChild(fh2);
-  wrap.appendChild(featHead);
+  featHead.appendChild(mk('span', 'eyebrow editable', 'CORE ENTERPRISE CAPABILITIES'));
+  var fh2 = mk('h2', 'editable', 'Solutions Engineered to Keep Your Business Ahead'); fh2.style.cssText = 'font-size:34px;font-weight:900;color:#0f172a;margin-bottom:10px;';
+  featHead.appendChild(fh2); wrap.appendChild(featHead);
 
   var featGrid = mk('div', 'srv-grid');
   [
-    { tag: 'Cloud & Productivity', id: '1451187580459-43490279c0fa', t: 'Microsoft Cloud & Hybrid Infrastructure', d: 'Seamless Microsoft 365 deployment, Azure virtual servers, and automated disaster recovery for secure hybrid work.' },
-    { tag: 'Cyber Defense', id: '1550751827-4bd374c3f58b', t: 'Cybersecurity & Penetration Testing', d: 'Proactive vulnerability audits, firewall hardening, and continuous threat protection for sensitive corporate data.' }
+    { tag: 'Microsoft Cloud', id: '1531482615713-2afd69097998', t: 'Microsoft Cloud & Modern Workplace', d: 'Accelerate team productivity with secure Microsoft 365 migrations, Azure cloud hosting, and automated disaster recovery.' },
+    { tag: 'Cyber Defense', id: '1573496359142-b8d87734a5a2', t: 'Offensive Cybersecurity & Penetration Testing', d: 'Uncover and eliminate security vulnerabilities before attackers strike with deep penetration audits and zero-trust firewalls.' }
   ].forEach(function(item) {
     var card = mk('div', 'srv-card'), iw = mk('div', 'srv-img-wrap'), im = mk('img'), bd = mk('div', 'srv-body');
     im.src = window.SITE.photo(item.id); iw.appendChild(im); iw.appendChild(mk('span', 'srv-pill editable', item.tag));
     bd.appendChild(mk('h3', 'editable', item.t)); bd.appendChild(mk('p', 'editable', item.d));
-    var btn = mk('button', 'srv-link', 'View Full Service Details →'); btn.onclick = function() { window.SITE.go('services'); };
+    var btn = mk('button', 'srv-link', 'Explore All 6 Enterprise Services →'); btn.onclick = function() { window.SITE.go('services'); };
     bd.appendChild(btn); card.appendChild(iw); card.appendChild(bd); featGrid.appendChild(card);
   });
   wrap.appendChild(featGrid); sWhite.appendChild(wrap); pages.home.appendChild(sWhite);
@@ -114,6 +149,6 @@ window.SITE = {};
   };
   resetEdits.onclick = function() { localStorage.removeItem('bxt_custom_edits'); location.reload(); };
 
-  app.appendChild(mk('footer', 'footer editable', '© 2026 Bit-Expert Technology. Enterprise IT, Cloud & Cybersecurity Solutions.'));
+  app.appendChild(mk('footer', 'footer editable', '© 2026 Bit-Expert Technology. Enterprise IT, Microsoft Cloud & Cybersecurity Solutions.'));
   window.SITE.pages = pages;
 })();
