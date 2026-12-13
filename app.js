@@ -1,52 +1,80 @@
 (function() {
-  var mk = window.BXT.mk, pages = window.BXT.pages;
-  var sSec = mk('section', 'section'), sTop = mk('div'), fBar = mk('div', 'filter-row'), grid = mk('div', 'stl-grid');
-  sTop.style.textAlign = 'center';
-  sTop.appendChild(mk('span', 'eyebrow', 'STL & ENTERPRISE SYSTEMS ARCHITECTURE'));
-  sTop.appendChild(mk('h2', 'sec-title', 'End-to-End Enterprise IT, Security & Microsoft Cloud'));
-  sSec.appendChild(sTop); sSec.appendChild(fBar); sSec.appendChild(grid);
+  var mk = window.SITE.mk, pages = window.SITE.pages;
 
   var icons = {
-    net: '<svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="6" rx="1"/><rect x="2" y="15" width="20" height="6" rx="1"/><path d="M6 6h.01M6 18h.01M12 9v6"/></svg>',
-    cloud: '<svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
-    sec: '<svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
-    cctv: '<svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/></svg>',
-    fiber: '<svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
-    voip: '<svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
+    cloud: '<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>',
+    net: '<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="6" rx="1"/><rect x="2" y="15" width="20" height="6" rx="1"/><path d="M6 6h.01M6 18h.01M12 9v6"/></svg>',
+    sec: '<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    fiber: '<svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>'
   };
 
-  var services = [
-    { num: '01 / INFRASTRUCTURE', c: 'network', ic: 'net', t: 'Enterprise Network & Security Architecture', d: 'Mission-critical LAN/WAN routing, core switching, and data center architecture designed, deployed, and maintained for uninterrupted enterprise operations.', b: ['Multi-vendor design reviews & firewall hardening', 'Core switching, routing & server virtualization', '24/7 NOC troubleshooting & SLA maintenance'], tags: ['Cisco', 'Extreme', 'VMware', 'Dell / HP', 'Symantec'] },
-    { num: '02 / MICROSOFT CLOUD', c: 'cloud', ic: 'cloud', t: 'Microsoft Cloud Solutions (Azure & Microsoft 365)', d: 'Seamless on- and off-premises enterprise collaboration powered by Microsoft 365 and Microsoft Azure—eliminating heavy hardware overhead with strict data governance.', b: ['Microsoft 365 & Teams tenant deployment & migration', 'Microsoft Azure virtual hosting & disaster recovery', 'Zero-trust encryption, identity & cost control'], tags: ['Microsoft Azure', 'Microsoft 365', 'Teams', 'Defender'] },
-    { num: '03 / CYBER DEFENSE', c: 'security', ic: 'sec', t: 'Cybersecurity & Penetration Testing', d: 'Proactive offensive security combining automated scanning with static and dynamic code analysis to expose weak encryption, malicious code, and hidden backdoors.', b: ['Dynamic & static application security testing', 'Encryption strength & backdoor vulnerability audits', 'Executive remediation & perimeter hardening'], tags: ['IronPort', 'BlueCoat', 'Cyberoam', 'Pen-Testing'] },
-    { num: '04 / PHYSICAL SECURITY', c: 'security', ic: 'cctv', t: 'Integrated Surveillance & Access Control', d: 'Protect sensitive server rooms and corporate facilities with high-definition IP video surveillance, biometric door access control, and intelligent intruder alarms.', b: ['Enterprise IP CCTV architecture & remote monitoring', 'Biometric & smart-card door access integration', '24/7 perimeter intruder detection & rapid response'], tags: ['IP CCTV', 'Biometric Access', 'Intruder Alarms'] },
-    { num: '05 / OPTICAL BACKBONE', c: 'network', ic: 'fiber', t: 'Fiber Optics & High-Speed Backbone', d: 'Connect campuses and high-rise buildings at light speed with glass-core fiber optic cabling delivering maximum bandwidth and near-zero signal attenuation.', b: ['Single-mode & multi-mode glass-core fiber installation', 'Precision fusion splicing, termination & loss testing', 'Copper-to-fiber enterprise backbone upgrades'], tags: ['Single-Mode Fiber', 'Multi-Mode', 'Fluke Tested'] },
-    { num: '06 / STRUCTURED CABLING', c: 'network', ic: 'net', t: 'Certified Structured Network Cabling', d: 'Eliminate network bottlenecks with neat, standards-compliant Cat6/Cat6A structured cabling and server cabinet dressing engineered for peak speed and reliability.', b: ['Rack dressing, patch panels & port labeling', 'Fluke-certified bandwidth & signal integrity testing', 'High-density office & data center cabling layouts'], tags: ['Cat6 / Cat6A', 'Patch Panels', 'Fluke Certified'] },
-    { num: '07 / UNIFIED VOICE', c: 'cloud', ic: 'voip', t: 'IP Phone Systems (Hosted PBX & VoIP)', d: 'Modernize corporate voice communications with Hosted PBX, VoIP telephony, and SIP trunking—dramatically reducing local, long-distance, and international call bills.', b: ['In-house IP-PBX & cloud-hosted VoIP deployment', 'Low-cost SIP trunking for high call volumes', 'Enterprise desk phones, softphones & IVR menus'], tags: ['Hosted PBX', 'SIP Trunking', 'Enterprise VoIP'] },
-    { num: '08 / WORKFORCE SYSTEMS', c: 'security', ic: 'sec', t: 'Real-Time Time & Attendance Management', d: 'Drive operational discipline and workforce efficiency with automated biometric attendance terminals and live analytics dashboards for instant management decisions.', b: ['Real-time clock-in/out tracking & shift reporting', 'Automated payroll-ready attendance exports', 'Seamless synchronization with facility access doors'], tags: ['Biometric Terminals', 'Live Dashboards', 'HR Sync'] }
-  ];
+  // PAGE 2: IT SOLUTIONS
+  var sSec = mk('section', 'light-sec'), sWrap = mk('div', 'wrap');
+  var sHead = mk('div', ''); sHead.style.textAlign = 'center';
+  sHead.appendChild(mk('span', 'stat-lbl editable', 'ENTERPRISE CAPABILITIES'));
+  var sh2 = mk('h2', 'editable', 'Scalable IT, Cloud & Security Architecture'); sh2.style.cssText = 'font-size:36px;font-weight:900;margin:8px 0 12px;';
+  sHead.appendChild(sh2);
+  sWrap.appendChild(sHead);
 
-  function draw(cat) {
-    grid.innerHTML = '';
-    services.filter(function(s) { return cat === 'all' || s.c === cat; }).forEach(function(s) {
-      var card = mk('div', 'stl-card'), ban = mk('div', 'stl-banner'), bl = mk('div', 'stl-banner-left'), ib = mk('div', 'stl-icon-box'), body = mk('div', 'stl-body'), top = mk('div'), ul = mk('ul', 'srv-bullets'), tg = mk('div', 'stl-tags');
-      bl.appendChild(mk('small', '', s.num)); bl.appendChild(mk('h4', '', s.t));
-      ib.innerHTML = icons[s.ic]; ban.appendChild(bl); ban.appendChild(ib);
-      top.appendChild(mk('p', '', s.d));
-      s.b.forEach(function(pt) { ul.appendChild(mk('li', '', pt)); }); top.appendChild(ul);
-      s.tags.forEach(function(t) { tg.appendChild(mk('span', 'stl-tag', t)); }); top.appendChild(tg);
-      var cta = mk('div', 'srv-cta'); cta.appendChild(mk('span', '', 'Request Technical Proposal')); cta.appendChild(mk('span', '', '->'));
-      body.appendChild(top); body.appendChild(cta); card.appendChild(ban); card.appendChild(body);
-      card.onclick = function() { var bx = document.getElementById('q-msg'); if (bx) bx.value = 'Enterprise Inquiry (' + s.num + '): ' + s.t; window.BXT.go('contact'); };
-      grid.appendChild(card);
-    });
-  }
-
-  [{c:'all',l:'All Enterprise Solutions (08)'},{c:'network',l:'Infrastructure, Cabling & Fiber'},{c:'cloud',l:'Microsoft Cloud & VoIP'},{c:'security',l:'Cybersecurity, CCTV & Attendance'}].forEach(function(f, i) {
-    var b = mk('button', i === 0 ? 'f-btn active' : 'f-btn', f.l);
-    b.onclick = function() { fBar.querySelectorAll('.f-btn').forEach(function(x) { x.classList.remove('active'); }); b.classList.add('active'); draw(f.c); };
-    fBar.appendChild(b);
+  var grid = mk('div', 'srv-grid'), qMsg = mk('textarea', 'inp');
+  [
+    { num: '01 / CLOUD', ic: 'cloud', t: 'Microsoft Cloud & Hybrid Infrastructure', d: 'Enterprise migration, Microsoft 365 deployment, Azure virtual infrastructure, and automated disaster recovery built for seamless hybrid work.', tags: ['Microsoft Azure', 'Microsoft 365', 'Hybrid Backup'] },
+    { num: '02 / NETWORKING', ic: 'net', t: 'Enterprise LAN/WAN & Core Switching', d: 'High-throughput campus networks, core routing, SD-WAN connectivity, and redundant server architectures engineered for zero downtime.', tags: ['Cisco', 'Extreme Networks', 'VMware'] },
+    { num: '03 / CYBERSECURITY', ic: 'sec', t: 'Offensive Security & Penetration Testing', d: 'Proactive vulnerability assessments, static/dynamic security audits, firewall hardening, and zero-trust perimeter defense.', tags: ['Pen-Testing', 'Zero-Trust', 'Firewall Hardening'] },
+    { num: '04 / FIBER & CABLING', ic: 'fiber', t: 'Glass-Core Fiber Optics & Structured Cabling', d: 'High-density Cat6A cabling, fusion-spliced optical backbones, and Fluke-certified testing for maximum data center speed.', tags: ['Single-Mode Fiber', 'Cat6A', 'Fluke Certified'] },
+    { num: '05 / PHYSICAL SECURITY', ic: 'sec', t: 'IP Surveillance & Biometric Access Control', d: 'Smart HD CCTV monitoring, biometric door access systems, and real-time workforce attendance terminals.', tags: ['IP CCTV', 'Biometrics', 'Access Control'] },
+    { num: '06 / COMMUNICATIONS', ic: 'net', t: 'Enterprise VoIP & Hosted PBX Telephony', d: 'Cloud-hosted IP phone systems and SIP trunking that unify branch communications and slash call expenses.', tags: ['Hosted PBX', 'SIP Trunking', 'Unified Voice'] }
+  ].forEach(function(s) {
+    var card = mk('div', 'srv-card'), hd = mk('div', 'srv-head'), hl = mk('div'), ic = mk('div', 'srv-icon'), bd = mk('div', 'srv-body'), tp = mk('div'), tr = mk('div', 'tag-row');
+    hl.appendChild(mk('small', 'editable', s.num)); hl.appendChild(mk('h3', 'editable', s.t));
+    ic.innerHTML = icons[s.ic]; hd.appendChild(hl); hd.appendChild(ic);
+    tp.appendChild(mk('p', 'editable', s.d));
+    s.tags.forEach(function(tg) { tr.appendChild(mk('span', 'tag editable', tg)); }); tp.appendChild(tr);
+    var btn = mk('button', 'srv-btn', 'Request Technical Scope →');
+    btn.onclick = function() { qMsg.value = 'Inquiry about: ' + s.t; window.SITE.go('contact'); };
+    bd.appendChild(tp); bd.appendChild(btn); card.appendChild(hd); card.appendChild(bd); grid.appendChild(card);
   });
-  draw('all');
-  pages.services.appendChild(sSec);
+  sWrap.appendChild(grid); sSec.appendChild(sWrap); pages.services.appendChild(sSec);
+
+  // PAGE 3: ABOUT
+  var aSec = mk('section', 'light-sec'), aWrap = mk('div', 'wrap two-col');
+  var ac1 = mk('div', 'card-w'), ac2 = mk('div', 'card-w');
+  ac1.appendChild(mk('span', 'stat-lbl editable', 'WHO WE ARE'));
+  var ah = mk('h2', 'editable', 'Engineering Excellence for Modern Enterprises'); ah.style.cssText = 'font-size:30px;font-weight:900;margin:10px 0 14px;';
+  ac1.appendChild(ah);
+  ac1.appendChild(mk('p', 'editable', 'We are a dedicated team of certified network architects, cloud specialists, and security engineers delivering end-to-end IT infrastructure, rapid incident response, and long-term operational reliability.'));
+
+  ac2.appendChild(mk('span', 'stat-lbl editable', 'OUR EXECUTION FRAMEWORK'));
+  var ah2 = mk('h3', 'editable', '4-Stage Delivery Standard'); ah2.style.cssText = 'font-size:24px;font-weight:800;margin:10px 0 14px;';
+  ac2.appendChild(ah2);
+  ['01. Architecture & Site Audit', '02. Precision Hardware & Cloud Deployment', '03. Security Hardening & Compliance', '04. 24/7 Proactive NOC Support'].forEach(function(step) {
+    var p = mk('p', 'editable', step); p.style.cssText = 'padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;font-weight:700;';
+    ac2.appendChild(p);
+  });
+  aWrap.appendChild(ac1); aWrap.appendChild(ac2); aSec.appendChild(aWrap); pages.about.appendChild(aSec);
+
+  // PAGE 4: CONTACT
+  var cSec = mk('section', 'light-sec'), cWrap = mk('div', 'wrap two-col');
+  var cc1 = mk('div', 'card-w'), cc2 = mk('div', 'card-w');
+  cc1.appendChild(mk('span', 'stat-lbl editable', '24/7 ENGINEERING DESK'));
+  var ch = mk('h2', 'editable', 'Start a Technical Conversation'); ch.style.cssText = 'font-size:30px;font-weight:900;margin:10px 0 14px;';
+  cc1.appendChild(ch);
+  cc1.appendChild(mk('p', 'editable', 'Location: Accra, Ghana')).style.marginBottom = '10px';
+  cc1.appendChild(mk('p', 'editable', 'Phone / WhatsApp: +233 XX XXX XXXX')).style.marginBottom = '10px';
+  cc1.appendChild(mk('p', 'editable', 'Email: info@bxtghana.com')).style.marginBottom = '10px';
+
+  var fh = mk('h3', 'editable', 'Send Project Brief'); fh.style.cssText = 'font-size:22px;font-weight:800;margin-bottom:14px;';
+  var qName = mk('input', 'inp'); qName.placeholder = 'Your Name / Company';
+  var qEmail = mk('input', 'inp'); qEmail.placeholder = 'Work Email';
+  qMsg.rows = 4; qMsg.placeholder = 'Tell us about your network, cloud, or security project...';
+  var sb = mk('button', 'btn-glow', 'Submit Brief'); sb.style.width = '100%';
+  sb.onclick = function() { if (!qName.value || !qMsg.value) { alert('Please enter your name and project details.'); return; } alert('Thank you, ' + qName.value + '! Our engineering team will reach out shortly.'); qName.value = ''; qEmail.value = ''; qMsg.value = ''; };
+  cc2.appendChild(fh); cc2.appendChild(qName); cc2.appendChild(qEmail); cc2.appendChild(qMsg); cc2.appendChild(sb);
+  cWrap.appendChild(cc1); cWrap.appendChild(cc2); cSec.appendChild(cWrap); pages.contact.appendChild(cSec);
+
+  // Restore any saved front-end visual edits
+  var saved = JSON.parse(localStorage.getItem('bxt_custom_edits') || '{}');
+  document.querySelectorAll('.editable').forEach(function(el, idx) {
+    if (saved['ed-' + idx]) el.innerHTML = saved['ed-' + idx];
+  });
 })();
