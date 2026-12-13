@@ -1,63 +1,63 @@
 {
   "heroBadge": "Together We Make It Perfect",
-  "heroTitle": "Bit-Expert is the Best Choice for All Network Services",
-  "heroSubtitle": "Certified IT infrastructure, cybersecurity, fiber optics, surveillance, and enterprise consulting solutions built for Ghanaian businesses and institutions.",
-  "aboutHeading": "Certified Professionals Driving Business Excellence in Ghana",
-  "aboutText": "Bit-Expert Technology is a company registered under the laws of Ghana, specializing in business support services and logistics supply services. Managed and run by certified professionals with relevant training and rich, varied experience, clients are assured of job satisfaction after the execution of any contract awarded to Bit-Expert Technology.",
-  "objectivesText": "Bit-Expert Technology is dedicated to providing high-quality network devices. At Bit-Expert Technology, we consider our reputation to be our foremost asset—maintained by ensuring continuous customer satisfaction from our job delivery.",
-  "aimText": "Bit-Expert provides consulting services focused on implementing and supporting IT and network infrastructures—including design reviews, network and security design, configurations, operation, troubleshooting, and maintenance across Cisco, IronPort, Bluecoat, Extreme, Cyberoam, VMware, HP, Dell, Fluke, and Symantec.",
-  "supportText": "Bit-Expert provides a twenty-four (24) hour, seven (7) days a week customer care service where all complaints are lodged for quick response by the field team to keep your business flowing smoothly.",
+  "heroTitle": "Bit-Expert is the Best Choice for All Network & IT Services",
+  "heroSubtitle": "Enterprise data center infrastructure, cybersecurity, digital forensics, data recovery, fiber optics, and 24/7 managed IT support across Ghana.",
+  "aboutHeading": "Certified IT & Cybersecurity Engineers in Ghana",
+  "aboutText": "Bit-Expert Technology is a premier Ghanaian IT infrastructure and cybersecurity company specializing in enterprise network engineering, data center deployment, business support, and hardware logistics. Managed and run by certified professionals with deep field experience, we guarantee complete client satisfaction on every contract.",
+  "objectivesText": "Bit-Expert Technology is dedicated to supplying and deploying enterprise-grade network hardware and security systems. We consider our reputation to be our foremost asset—maintained by ensuring continuous uptime and client satisfaction.",
+  "aimText": "Bit-Expert focuses on designing, implementing, securing, and maintaining mission-critical IT and network infrastructures—including security audits, configurations, troubleshooting, and 24/7 operations across Cisco, IronPort, Bluecoat, Extreme, Cyberoam, VMware, HP, Dell, Fluke, and Symantec.",
+  "supportText": "Bit-Expert provides a twenty-four (24) hour, seven (7) days a week customer care and rapid field engineering response desk to resolve technical incidents immediately and keep your business operations uninterrupted.",
   "address": "Accra, Ghana",
   "phone": "+233 XX XXX XXXX",
   "email": "info@bxtghana.com",
   "services": [
     {
-      "title": "Security & Surveillance Systems",
-      "category": "security",
-      "photoId": "1557597774-9d273605dfa9",
-      "description": "We protect information from unauthorized disclosure and secure your premises with design, installation, and maintenance of integrated video surveillance, access control, and intruder alarms."
-    },
-    {
-      "title": "Penetration Testing",
-      "category": "security",
-      "photoId": "1531482615713-2afd69097998",
-      "description": "Using automated tools alongside dynamic and static code analysis, we uncover vulnerabilities, weak encryption, malicious code, and hard-coded backdoors before attackers exploit them."
-    },
-    {
-      "title": "Network Cabling",
-      "category": "network",
-      "photoId": "1544197150-b99a580bb7a8",
-      "description": "Avoid network bottlenecks with professionally installed modern structured cabling tailored to increase bandwidth and keep your business ahead of the digital curve."
-    },
-    {
-      "title": "Fiber Optics Solutions",
+      "title": "Enterprise Data Center & Server Infrastructure",
       "category": "network",
       "photoId": "1558494949-ef010cbdcc31",
-      "description": "From reliable copper twisted-pair wiring for residential projects to high-speed glass-core fiber optic cabling with minimal signal loss, our experts advise on and install your ideal network."
+      "description": "End-to-end design, rack mounting, server virtualization (VMware/Dell/HP), power redundancy, and structured cooling solutions built for zero-downtime enterprise operations."
     },
     {
-      "title": "Cloud Services",
-      "category": "cloud",
-      "photoId": "1573164574572-cb89e39749b4",
-      "description": "Enable secure on- and off-premises collaboration without heavy hardware costs—delivering data security, scalability, mobility, disaster recovery, control, and a competitive edge."
+      "title": "Cybersecurity & Penetration Testing",
+      "category": "security",
+      "photoId": "1550751827-4bd374c3f58b",
+      "description": "Dynamic and static vulnerability assessments, firewall hardening, intrusion prevention, and ethical penetration testing to uncover weak encryption and backdoors before attackers strike."
     },
     {
-      "title": "IP Phone System (VoIP)",
+      "title": "Data Recovery & Disaster Resilience",
+      "category": "forensics",
+      "photoId": "1597852074816-d933c2d293f3",
+      "description": "Rapid recovery of critical business data from failed RAID arrays, damaged servers, corrupted databases, and ransomware incidents—paired with automated off-site backup systems."
+    },
+    {
+      "title": "Digital Forensics & Incident Response",
+      "category": "forensics",
+      "photoId": "1563986768609-322da13575f3",
+      "description": "Forensic acquisition, log analysis, malware investigation, and chain-of-custody digital evidence reporting to trace security breaches and internal cyber incidents."
+    },
+    {
+      "title": "Structured Network Cabling & Fiber Optics",
+      "category": "network",
+      "photoId": "1544197150-b99a580bb7a8",
+      "description": "High-speed glass-core fiber optic backbones and certified Cat6/Cat6A copper cabling tested with Fluke analyzers to eliminate signal loss and maximize office bandwidth."
+    },
+    {
+      "title": "CCTV Surveillance & Biometric Access Control",
+      "category": "security",
+      "photoId": "1557597774-9d273605dfa9",
+      "description": "Design, installation, and maintenance of IP video surveillance, biometric door access control, intruder alarms, and real-time enterprise time & attendance systems."
+    },
+    {
+      "title": "Cloud Infrastructure & Hybrid Collaboration",
+      "category": "network",
+      "photoId": "1451187580459-43490279c0fa",
+      "description": "Secure on- and off-premises cloud architecture that reduces hardware overhead while delivering encrypted data security, scalability, mobility, and full administrative control."
+    },
+    {
+      "title": "IP Phone Systems (VoIP & Hosted PBX)",
       "category": "network",
       "photoId": "1520333789090-1afc82db536a",
-      "description": "Eliminate expensive traditional phone closets with hosted PBX, VoIP technology, and SIP trunking—dramatically reducing local, long-distance, and international call bills."
-    },
-    {
-      "title": "Hospital Management Consultancy",
-      "category": "cloud",
-      "photoId": "1582750433449-648ed127bb54",
-      "description": "Qualified and experienced healthcare management professionals guiding startup projects and existing medical facilities to design, manage, and achieve optimal patient care with efficiency."
-    },
-    {
-      "title": "Enterprise Time & Attendance",
-      "category": "security",
-      "photoId": "1522071820081-009f0129c71c",
-      "description": "Improve workplace efficiency and productivity with real-time attendance tracking software that renders instant results for on-the-spot management decision making."
+      "description": "Modern enterprise VoIP telephony and SIP trunking that replaces expensive legacy PBX closets and dramatically lowers local, long-distance, and international call costs."
     }
   ]
 }
