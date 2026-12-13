@@ -3,12 +3,129 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bit-Expert Technology | Network, Security & IT Solutions Ghana</title>
+  <title>Bit-Expert Technology | Enterprise IT, Data Center & Cybersecurity Ghana</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="root"></div>
-  <script src="ui.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+
+  <!-- Top Utility Bar -->
+  <div class="topbar">
+    <div class="topbar-in">
+      <span class="gold">TOGETHER WE MAKE IT PERFECT</span>
+      <span>24/7 NOC &amp; Field Engineering Desk &nbsp;|&nbsp; Accra, Ghana</span>
+    </div>
+  </div>
+
+  <!-- Executive Navigation -->
+  <nav class="nav">
+    <div class="nav-in">
+      <button class="logo" onclick="openTab('home')"><span class="logo-dot"></span>BIT-EXPERT <span>TECHNOLOGY</span></button>
+      <div class="nav-links">
+        <button id="btn-home" class="nav-btn active" onclick="openTab('home')">Home</button>
+        <button id="btn-about" class="nav-btn" onclick="openTab('about')">About Us</button>
+        <button id="btn-services" class="nav-btn" onclick="openTab('services')">IT &amp; Cyber Solutions</button>
+        <button id="btn-contact" class="nav-btn" onclick="openTab('contact')">24/7 Support &amp; Contact</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE 1: HOME -->
+  <div id="page-home" class="tab-page">
+    <section class="hero">
+      <img class="hero-bg" src="https://unsplash.com" alt="Enterprise Data Center" />
+      <div class="hero-grid">
+        <div>
+          <div class="badge">Together We Make It Perfect</div>
+          <h1>Bit-Expert is the Best Choice for All Network &amp; IT Services</h1>
+          <p>Enterprise data center infrastructure, cybersecurity, digital forensics, data recovery, fiber optics, and 24/7 managed IT support across Ghana.</p>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="openTab('services')">Explore IT &amp; Cyber Solutions</button>
+            <button class="btn-light" onclick="openTab('contact')">Request Technical Assessment</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="https://unsplash.com" alt="African IT Security Engineer" />
+          <div class="hero-card-body">
+            <small>Data Center &bull; Cyber Defense &bull; Forensics</small>
+            <h3>Certified Ghanaian Network, Forensics &amp; Security Engineers</h3>
+            <p>Protecting enterprise servers, fiber backbones, and mission-critical data across Ghana.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="stats-grid" id="stats-box">
+        <div><div class="stat-num" data-target="24" data-suffix="/7">24/7</div><div class="stat-lbl">Rapid Field Support</div></div>
+        <div><div class="stat-num" data-target="10" data-suffix="+">10+</div><div class="stat-lbl">Global Tech Vendors</div></div>
+        <div><div class="stat-num" data-target="100" data-suffix="%">100%</div><div class="stat-lbl">Certified Engineers</div></div>
+        <div><div class="stat-num" data-target="99" data-suffix=".9%">99.9%</div><div class="stat-lbl">Data Center Uptime</div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE 2: ABOUT US -->
+  <div id="page-about" class="tab-page" style="display:none;">
+    <section class="section two-col">
+      <div>
+        <span class="eyebrow">Company History</span>
+        <h2 class="sec-title">Certified IT &amp; Cybersecurity Engineers in Ghana</h2>
+        <p>Bit-Expert Technology is a premier Ghanaian IT infrastructure and cybersecurity company specializing in enterprise network engineering, data center deployment, business support, and hardware logistics. Managed and run by certified professionals with deep field experience, we guarantee complete client satisfaction on every contract.</p>
+        <div class="card-white">
+          <h3>Our Objectives</h3>
+          <p>Bit-Expert Technology is dedicated to supplying and deploying enterprise-grade network hardware and security systems. We consider our reputation to be our foremost asset—maintained by ensuring continuous uptime and client satisfaction.</p>
+        </div>
+        <div class="card-white">
+          <span class="eyebrow">Our Aim &amp; Multi-Vendor Partners</span>
+          <p>Bit-Expert focuses on designing, implementing, securing, and maintaining mission-critical IT and network infrastructures across leading global platforms:</p>
+          <div class="tags">
+            <span class="tag">Cisco</span><span class="tag">IronPort</span><span class="tag">Bluecoat</span>
+            <span class="tag">Extreme</span><span class="tag">Cyberoam</span><span class="tag">VMware</span>
+            <span class="tag">HP</span><span class="tag">Dell</span><span class="tag">Fluke</span><span class="tag">Symantec</span>
+          </div>
+        </div>
+      </div>
+      <img class="about-img" src="https://unsplash.com" alt="Server Rack Infrastructure" />
+    </section>
+  </div>
+
+  <!-- PAGE 3: IT & CYBER SOLUTIONS -->
+  <div id="page-services" class="tab-page" style="display:none;">
+    <section class="section">
+      <div style="text-align:center;">
+        <span class="eyebrow">Core Capabilities</span>
+        <h2 class="sec-title">IT Infrastructure, Cybersecurity &amp; Digital Forensics</h2>
+      </div>
+      <div class="filter-row">
+        <button class="f-btn active" onclick="filterSrv('all', this)">All IT Solutions</button>
+        <button class="f-btn" onclick="filterSrv('network', this)">Data Center, Fiber &amp; VoIP</button>
+        <button class="f-btn" onclick="filterSrv('security', this)">Cybersecurity &amp; CCTV</button>
+        <button class="f-btn" onclick="filterSrv('forensics', this)">Data Recovery &amp; Forensics</button>
+      </div>
+      <div class="srv-grid">
+        <div class="srv-card" data-cat="network" onclick="askQuote('Enterprise Data Center & Server Infrastructure')">
+          <img src="https://unsplash.com" alt="Data Center" />
+          <div class="srv-body"><div><h4>Enterprise Data Center &amp; Server Infrastructure</h4><p>End-to-end design, rack mounting, server virtualization (VMware/Dell/HP), power redundancy, and cooling for zero-downtime operations.</p></div><span class="srv-link">Request Service &rarr;</span></div>
+        </div>
+        <div class="srv-card" data-cat="security" onclick="askQuote('Cybersecurity & Penetration Testing')">
+          <img src="https://unsplash.com" alt="Cybersecurity" />
+          <div class="srv-body"><div><h4>Cybersecurity &amp; Penetration Testing</h4><p>Dynamic and static vulnerability assessments, firewall hardening, intrusion prevention, and ethical penetration testing against backdoors.</p></div><span class="srv-link">Request Service &rarr;</span></div>
+        </div>
+        <div class="srv-card" data-cat="forensics" onclick="askQuote('Data Recovery & Disaster Resilience')">
+          <img src="https://unsplash.com" alt="Data Recovery" />
+          <div class="srv-body"><div><h4>Data Recovery &amp; Disaster Resilience</h4><p>Rapid recovery of critical business data from failed RAID arrays, damaged servers, corrupted databases, and ransomware incidents.</p></div><span class="srv-link">Request Service &rarr;</span></div>
+        </div>
+        <div class="srv-card" data-cat="forensics" onclick="askQuote('Digital Forensics & Incident Response')">
+          <img src="https://unsplash.com" alt="Digital Forensics" />
+          <div class="srv-body"><div><h4>Digital Forensics &amp; Incident Response</h4><p>Forensic acquisition, log analysis, malware investigation, and chain-of-custody digital evidence reporting to trace security breaches.</p></div><span class="srv-link">Request Service &rarr;</span></div>
+        </div>
+        <div class="srv-card" data-cat="network" onclick="askQuote('Structured Network Cabling & Fiber Optics')">
+          <img src="https://unsplash.com" alt="Fiber Optics" />
+          <div class="srv-body"><div><h4>Structured Network Cabling &amp; Fiber Optics</h4><p>High-speed glass-core fiber optic backbones and certified Cat6/Cat6A copper cabling tested with Fluke analyzers to maximize bandwidth.</p></div><span class="srv-link">Request Service &rarr;</span></div>
+        </div>
+        <div class="srv-card" data-cat="security" onclick="askQuote('CCTV Surveillance & Biometric Access Control')">
+          <img src="https://unsplash.com" alt="CCTV Security" />
+          <div class="srv-body"><div><h4>CCTV Surveillance &amp; Biometric Access Control</h4><p>Design, installation, and maintenance of IP video surveillance, biometric door access control, intruder alarms, and time &amp; attendance.</p></div><span class="srv-link">Request Service &rarr;</span></div>
+        </div>
+        <div class="srv-card" data-cat="network" onclick="askQuote('Cloud Infrastructure & Hybrid Collaboration')">
+          <img src="https://unsplash.com" alt="Cloud Servers" />
