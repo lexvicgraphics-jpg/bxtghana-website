@@ -29,7 +29,7 @@
       tag: 'Cybersecurity', id: '1573496359142-b8d87734a5a2',
       t: 'Offensive Security & Penetration Testing',
       d: 'Stop breaches before they happen. We run deep static and dynamic vulnerability audits to uncover weak encryption, malware, and hidden backdoors.',
-      b: ['Comprehensive penetration testing & vulnerability scans', 'Next-generation firewall & endpoint hardening', 'Actionable security remediation & risk governance']
+      b: ['Comprehensive penetration testing & vulnerability scans', 'Next-generation firewall & endpoint protection', 'Actionable security remediation & risk governance']
     },
     {
       tag: 'Fiber & Cabling', id: '1544197150-b99a580bb7a8',
@@ -38,13 +38,13 @@
       b: ['Single-mode & multi-mode optical fiber installation', 'Clean server rack dressing, patch panels & labeling', 'Fluke-certified bandwidth & signal integrity testing']
     },
     {
-      tag: 'Smart Security', id: '1557597774-9d273605dfa9',
+      tag: 'Physical Security', id: '1563986768609-322da13575f3',
       t: 'IP Surveillance & Biometric Access Control',
       d: 'Protect sensitive server rooms and corporate facilities 24/7 with crystal-clear IP CCTV surveillance, biometric door access, and live attendance systems.',
       b: ['High-definition IP CCTV & remote mobile monitoring', 'Biometric & smart-card door access integration', 'Real-time employee time & attendance reporting']
     },
     {
-      tag: 'Unified Voice', id: '1520333789090-1afc82db536a',
+      tag: 'Unified Voice', id: '1516321318423-f06f85e504b3',
       t: 'Enterprise IP Telephony & Hosted PBX (VoIP)',
       d: 'Slash your monthly local and international call bills while upgrading to crystal-clear cloud PBX telephony, SIP trunking, and smart auto-attendants.',
       b: ['Cloud-hosted PBX & in-house IP-PBX systems', 'Low-cost SIP trunking for high-volume call centers', 'Executive IP desk phones & mobile softphone apps']
