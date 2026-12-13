@@ -21,10 +21,10 @@ window.SITE = {};
   brand.appendChild(bTxt);
 
   var menu = mk('div', 'nav-menu'), btns = {};
-  [['home','Home'],['services','Our Services'],['about','About Us'],['contact','Contact & Support']].forEach(function(p, i) {
-    var b = mk('button', i === 0 ? 'nav-btn active' : 'nav-btn', p[1]);
-    b.onclick = function() { window.SITE.go(p[0]); };
-    menu.appendChild(b); btns[p[0]] = b;
+  [{id:'home',lbl:'Home'},{id:'services',lbl:'Our Services'},{id:'about',lbl:'About Us'},{id:'contact',lbl:'Contact & Support'}].forEach(function(p, i) {
+    var b = mk('button', i === 0 ? 'nav-btn active' : 'nav-btn', p.lbl);
+    b.onclick = function() { window.SITE.go(p.id); };
+    menu.appendChild(b); btns[p.id] = b;
   });
   var editBtn = mk('button', 'edit-toggle', '✎ Edit Page');
   menu.appendChild(editBtn);
@@ -51,67 +51,90 @@ window.SITE = {};
   cRow.appendChild(c1); cRow.appendChild(c2);
   hl.appendChild(cRow);
 
-  // 6 Full-Width Widescreen Flashing Enterprise Slides
   var slides = [
-    { id: '1558494949-ef010cbdcc31', tag: '● ENTERPRISE DATA CENTER', title: 'High-Availability Server Racks & Hybrid Cloud', sub: 'Mission-critical Cisco, VMware, Dell, HP, and Microsoft Azure server deployments.' },
-    { id: '1551288049-bebda4e38f71', tag: '● 24/7 NOC COMMAND CENTER', title: 'Live Network Operations & Real-Time Telemetry', sub: 'Continuous infrastructure monitoring, fault isolation, and rapid field engineer dispatch.' },
-    { id: '1550751827-4bd374c3f58b', tag: '● OFFENSIVE CYBERSECURITY', title: 'Penetration Testing & Red-Team Cyber Defense', sub: 'Proactive vulnerability exploitation audits, firewall hardening, and threat containment.' },
-    { id: '1544197150-b99a580bb7a8', tag: '● FIBER OPTICS & CABLING', title: 'High-Speed Glass-Core Fiber & Structured Switching', sub: 'Fluke-certified Cat6A and optical fiber backbones engineered for zero packet loss.' },
-    { id: '1563986768609-322da13575f3', tag: '● MICROSOFT CLOUD INFRASTRUCTURE', title: 'Microsoft Azure, Microsoft 365 & Disaster Recovery', sub: 'Seamless enterprise cloud migration, encrypted storage, and hybrid business continuity.' },
-    { id: '1516321318423-f06f85e504b3', tag: '● UNIFIED COMMUNICATIONS', title: 'Enterprise VoIP Telephony & Hosted PBX Systems', sub: 'SIP-trunked corporate voice networks reducing local and international call costs.' }
+    { short: '01 Data Center', id: '1558494949-ef010cbdcc31', tag: '● ENTERPRISE DATA CENTER', title: 'High-Availability Server Racks & Hybrid Cloud', sub: 'Mission-critical Cisco, VMware, Dell, HP, and Microsoft Azure server deployments.' },
+    { short: '02 24/7 NOC', id: '1551288049-bebda4e38f71', tag: '● 24/7 NOC COMMAND CENTER', title: 'Live Network Operations & Real-Time Telemetry', sub: 'Continuous infrastructure monitoring, fault isolation, and rapid field engineer dispatch.' },
+    { short: '03 Cyber Defense', id: '1550751827-4bd374c3f58b', tag: '● OFFENSIVE CYBERSECURITY', title: 'Penetration Testing & Red-Team Cyber Defense', sub: 'Proactive vulnerability exploitation audits, firewall hardening, and threat containment.' },
+    { short: '04 Fiber Core', id: '1544197150-b99a580bb7a8', tag: '● FIBER OPTICS & CABLING', title: 'High-Speed Glass-Core Fiber & Structured Switching', sub: 'Fluke-certified Cat6A and optical fiber backbones engineered for zero packet loss.' },
+    { short: '05 MS Cloud', id: '1563986768609-322da13575f3', tag: '● MICROSOFT CLOUD INFRASTRUCTURE', title: 'Microsoft Azure, Microsoft 365 & Disaster Recovery', sub: 'Seamless enterprise cloud migration, encrypted storage, and hybrid business continuity.' },
+    { short: '06 Unified Voice', id: '1516321318423-f06f85e504b3', tag: '● UNIFIED COMMUNICATIONS', title: 'Enterprise VoIP Telephony & Hosted PBX Systems', sub: 'SIP-trunked corporate voice networks reducing local and international call costs.' }
   ];
-  var frame = mk('div', 'hero-frame'), fBadge = mk('span', 'hero-flash-badge', slides[0].tag), fCount = mk('span', 'hero-counter', '01 / 06'), himg = mk('img'), hcap = mk('div', 'hero-caption'), capLeft = mk('div');
-  himg.src = window.SITE.photo(slides[0].id);
-  var hTitle = mk('strong', 'editable', slides[0].title), hSub = mk('span', 'editable', slides[0].sub);
+
+  var first = slides.slice(0, 1).pop();
+  var frame = mk('div', 'hero-frame'), stage = mk('div', 'hero-img-stage'), fBadge = mk('span', 'hero-flash-badge', first.tag), fCount = mk('span', 'hero-counter', '01 / 06'), himg = mk('img');
+  himg.src = window.SITE.photo(first.id);
+  stage.appendChild(fBadge); stage.appendChild(fCount); stage.appendChild(himg);
+
+  var pBar = mk('div', 'slide-progress'), pFill = mk('div', 'slide-progress-fill');
+  pBar.appendChild(pFill);
+
+  var hcap = mk('div', 'hero-caption'), capLeft = mk('div'), pillsBox = mk('div', 'slide-pills'), pillBtns = new Array();
+  var hTitle = mk('strong', 'editable', first.title), hSub = mk('span', 'editable', first.sub);
   capLeft.appendChild(hTitle); capLeft.appendChild(hSub);
-  hcap.appendChild(capLeft);
-  frame.appendChild(fBadge); frame.appendChild(fCount); frame.appendChild(himg); frame.appendChild(hcap);
+
+  var sIdx = 0, pct = 0;
+  function setSlide(idx) {
+    var item = slides.slice(idx, idx + 1).pop();
+    if (!item) return;
+    sIdx = idx; pct = 0;
+    himg.style.opacity = '0.2';
+    pillBtns.forEach(function(b, bi) { b.className = (bi === idx) ? 's-pill active' : 's-pill'; });
+    setTimeout(function() {
+      himg.src = window.SITE.photo(item.id);
+      fBadge.textContent = item.tag;
+      fCount.textContent = '0' + (idx + 1) + ' / 06';
+      hTitle.textContent = item.title;
+      hSub.textContent = item.sub;
+      himg.style.opacity = '1';
+    }, 220);
+  }
+
+  slides.forEach(function(sl, i) {
+    var pb = mk('button', i === 0 ? 's-pill active' : 's-pill', sl.short);
+    pb.onclick = function() { setSlide(i); };
+    pillsBox.appendChild(pb); pillBtns.push(pb);
+  });
+
+  hcap.appendChild(capLeft); hcap.appendChild(pillsBox);
+  frame.appendChild(stage); frame.appendChild(pBar); frame.appendChild(hcap);
   hg.appendChild(hl); hg.appendChild(frame); hero.appendChild(hg); pages.home.appendChild(hero);
 
-  var sIdx = 0;
   setInterval(function() {
-    sIdx = (sIdx + 1) % slides.length;
-    himg.style.opacity = '0.25';
-    setTimeout(function() {
-      himg.src = window.SITE.photo(slides[sIdx].id);
-      fBadge.textContent = slides[sIdx].tag;
-      fCount.textContent = '0' + (sIdx + 1) + ' / 06';
-      hTitle.textContent = slides[sIdx].title;
-      hSub.textContent = slides[sIdx].sub;
-      himg.style.opacity = '1';
-    }, 300);
-  }, 3800);
+    pct += 2.5;
+    if (pct >= 100) { setSlide((sIdx + 1) % slides.length); }
+    pFill.style.width = pct + '%';
+  }, 100);
 
   var vBar = mk('div', 'vendor-bar'), vTrack = mk('div', 'vendor-track');
   vBar.appendChild(mk('div', 'vendor-label editable', 'CERTIFIED MULTI-VENDOR TECHNOLOGIES WE DEPLOY & MAINTAIN'));
   var vendors = [
-    ['CISCO','#049fd9','|||||'],['Microsoft Cloud','#0078d4','MS'],['VMware','#1e293b','VM'],['DELL','#007db8','DL'],
-    ['HP Enterprise','#0096d6','HP'],['FLUKE Networks','#eab308','FN'],['Symantec','#ca8a04','SY'],['Extreme','#4f46e5','EX'],
-    ['IronPort','#0f172a','IP'],['BlueCoat','#0284c7','BC'],['Cyberoam','#dc2626','CR']
+    {n:'CISCO',c:'#049fd9',m:'|||||'},{n:'Microsoft Cloud',c:'#0078d4',m:'MS'},{n:'VMware',c:'#1e293b',m:'VM'},{n:'DELL',c:'#007db8',m:'DL'},
+    {n:'HP Enterprise',c:'#0096d6',m:'HP'},{n:'FLUKE Networks',c:'#eab308',m:'FN'},{n:'Symantec',c:'#ca8a04',m:'SY'},{n:'Extreme',c:'#4f46e5',m:'EX'},
+    {n:'IronPort',c:'#0f172a',m:'IP'},{n:'BlueCoat',c:'#0284c7',m:'BC'},{n:'Cyberoam',c:'#dc2626',m:'CR'}
   ];
   vendors.concat(vendors).forEach(function(v) {
-    var c = mk('div', 'v-card'), ic = mk('span', '', v[2]), nm = mk('strong', '', v[0]);
-    ic.style.cssText = 'background:' + v[1] + ';color:#fff;font-size:10px;font-weight:900;padding:3px 7px;border-radius:5px;';
+    var c = mk('div', 'v-card'), ic = mk('span', '', v.m), nm = mk('strong', '', v.n);
+    ic.style.cssText = 'background:' + v.c + ';color:#fff;font-size:10px;font-weight:900;padding:3px 7px;border-radius:5px;';
     nm.style.cssText = 'color:#0f172a;font-size:14px;font-weight:800;';
     c.appendChild(ic); c.appendChild(nm); vTrack.appendChild(c);
   });
   vBar.appendChild(vTrack); pages.home.appendChild(vBar);
 
-  var sWhite = mk('section', 'sec-white'), wrap = mk('div', 'wrap'), sRow = mk('div', 'stats-row');
-  [['24/7','NOC & Rapid Field Support'],['99.99%','Infrastructure Availability'],['100%','Certified Engineers'],['<15 Min','Incident Response SLA']].forEach(function(st) {
+  var sWhite = mk('section', 'sec-white'), wrap = mk('div', 'wrap'), sRow = mk('div', 'stats-row reveal');
+  [{n:'24/7',l:'NOC & Rapid Field Support'},{n:'99.99%',l:'Infrastructure Availability'},{n:'100%',l:'Certified Engineers'},{n:'<15 Min',l:'Incident Response SLA'}].forEach(function(st) {
     var c = mk('div', 'stat-card');
-    c.appendChild(mk('div', 'stat-num editable', st[0]));
-    c.appendChild(mk('div', 'stat-lbl editable', st[1]));
+    c.appendChild(mk('div', 'stat-num editable', st.n));
+    c.appendChild(mk('div', 'stat-lbl editable', st.l));
     sRow.appendChild(c);
   });
   wrap.appendChild(sRow);
 
-  var featHead = mk('div', ''); featHead.style.textAlign = 'center';
+  var featHead = mk('div', 'reveal'); featHead.style.textAlign = 'center';
   featHead.appendChild(mk('span', 'eyebrow editable', 'CORE ENTERPRISE CAPABILITIES'));
   var fh2 = mk('h2', 'editable', 'Solutions Engineered to Keep Your Business Ahead'); fh2.style.cssText = 'font-size:34px;font-weight:900;color:#0f172a;margin-bottom:10px;';
   featHead.appendChild(fh2); wrap.appendChild(featHead);
 
-  var featGrid = mk('div', 'srv-grid');
+  var featGrid = mk('div', 'srv-grid reveal');
   [
     { tag: 'Microsoft Cloud', id: '1563986768609-322da13575f3', t: 'Microsoft Cloud & Hybrid Infrastructure', d: 'Accelerate enterprise agility with secure Microsoft 365 migrations, Azure cloud hosting, and geo-redundant disaster recovery.' },
     { tag: 'Offensive Cybersecurity', id: '1550751827-4bd374c3f58b', t: 'Offensive Cybersecurity & Penetration Testing', d: 'Uncover and eliminate security vulnerabilities before attackers strike with red-team penetration audits and zero-trust firewalls.' }
@@ -124,26 +147,5 @@ window.SITE = {};
   });
   wrap.appendChild(featGrid); sWhite.appendChild(wrap); pages.home.appendChild(sWhite);
 
-  var eBar = mk('div', 'edit-bar');
-  eBar.appendChild(mk('span', '', 'Visual Edit Mode: Click any text to edit'));
-  var saveEdits = mk('button', 'btn-outline', 'Save Edits'); saveEdits.style.padding = '7px 14px';
-  var resetEdits = mk('button', 'btn-outline', 'Reset'); resetEdits.style.padding = '7px 14px';
-  eBar.appendChild(saveEdits); eBar.appendChild(resetEdits); app.appendChild(eBar);
-
-  var isEditing = false;
-  editBtn.onclick = function() {
-    isEditing = !isEditing;
-    editBtn.textContent = isEditing ? '✓ Done Editing' : '✎ Edit Page';
-    editBtn.classList.toggle('editing', isEditing);
-    eBar.classList.toggle('show', isEditing);
-    document.querySelectorAll('.editable').forEach(function(el, idx) {
-      el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
-      el.setAttribute('data-ed-id', 'ed-' + idx);
-    });
-  };
-  saveEdits.onclick = function() {
-    var saved = {};
-    document.querySelectorAll('.editable').forEach(function(el, idx) { saved['ed-' + idx] = el.innerHTML; });
-    localStorage.setItem('bxt_custom_edits', JSON.stringify(saved));
-    alert('Front-end edits saved!');
-  };
+  var revObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(en) { if (en.isIntersecting) en.target.classList.add('visible'); });
