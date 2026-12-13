@@ -1,17 +1,11 @@
----
-
-### File 2 of 4: `content.json`
-**Save inside:** `bxtghana-website` (Main folder)
-
-```json
 {
   "heroBadge": "Together We Make It Perfect",
   "heroTitle": "Bit-Expert is the Best Choice for All Network Services",
   "heroSubtitle": "Certified IT infrastructure, cybersecurity, fiber optics, surveillance, and enterprise consulting solutions across Ghana.",
   "aboutHeading": "Registered & Certified Professionals in Ghana",
-  "aboutText": "Bit-Expert Technology is a company registered under the laws of Ghana. It specializes in business support services and logistics supply services. Managed and run by certified professionals with relevant training and rich, varied experience, we assure clients of complete job satisfaction after the execution of any contract.",
-  "objectivesText": "Bit-Expert Technology is dedicated to providing high-quality network devices. We consider our reputation to be our foremost asset, maintained by ensuring continuous customer satisfaction from our job delivery.",
-  "aimText": "Bit-Expert provides consulting services focused on implementing and supporting IT and network infrastructures—including design reviews, network and security design, configurations, operation, troubleshooting, and maintenance across leading vendors.",
+  "aboutText": "Bit-Expert Technology is a company registered under the laws of Ghana, specializing in business support services and logistics supply services. Managed and run by certified professionals with relevant training and rich, varied experience, clients are assured of job satisfaction after the execution of any contract awarded to Bit-Expert Technology.",
+  "objectivesText": "Bit-Expert Technology is dedicated to providing high-quality network devices. At Bit-Expert Technology, we consider our reputation to be our foremost asset—maintained by ensuring continuous customer satisfaction from our job delivery.",
+  "aimText": "Bit-Expert provides consulting services focused on implementing and supporting IT and network infrastructures—including design reviews, network and security design, configurations, operation, troubleshooting, and maintenance across Cisco, IronPort, Bluecoat, Extreme, Cyberoam, VMware, HP, Dell, Fluke, and Symantec.",
   "supportText": "Bit-Expert provides a twenty-four (24) hour, seven (7) days a week customer care service where all complaints are lodged for quick response by the field team to keep your business flowing smoothly.",
   "address": "Accra, Ghana",
   "phone": "+233 XX XXX XXXX",
@@ -19,3 +13,51 @@
   "services": [
     {
       "title": "Security & Surveillance Systems",
+      "category": "security",
+      "image": "https://unsplash.com",
+      "description": "We protect information from unauthorized disclosure and secure your premises with design, installation, and maintenance of integrated video surveillance, access control, and intruder alarms."
+    },
+    {
+      "title": "Penetration Testing",
+      "category": "security",
+      "image": "https://unsplash.com",
+      "description": "Using automated tools alongside dynamic and static code analysis, we uncover vulnerabilities, weak encryption, malicious code, and hard-coded backdoors before attackers exploit them."
+    },
+    {
+      "title": "Network Cabling",
+      "category": "network",
+      "image": "https://unsplash.com",
+      "description": "Avoid network bottlenecks with professionally installed modern structured cabling tailored to increase bandwidth and keep your business ahead of the digital curve."
+    },
+    {
+      "title": "Fiber Optics Solutions",
+      "category": "network",
+      "image": "https://unsplash.com",
+      "description": "From reliable copper twisted-pair wiring for residential projects to high-speed glass-core fiber optic cabling with minimal signal loss, our experts advise on and install your ideal network."
+    },
+    {
+      "title": "Cloud Services",
+      "category": "cloud",
+      "image": "https://unsplash.com",
+      "description": "Enable secure on- and off-premises collaboration without heavy hardware costs—delivering data security, scalability, mobility, disaster recovery, control, and a competitive edge."
+    },
+    {
+      "title": "IP Phone System (VoIP)",
+      "category": "network",
+      "image": "https://unsplash.com",
+      "description": "Eliminate expensive traditional phone closets with hosted PBX, VoIP technology, and SIP trunking—dramatically reducing local, long-distance, and international call bills."
+    },
+    {
+      "title": "Hospital Management Consultancy",
+      "category": "cloud",
+      "image": "https://unsplash.com",
+      "description": "Qualified and experienced healthcare management professionals guiding startup projects and existing medical facilities to design, manage, and achieve optimal patient care with efficiency."
+    },
+    {
+      "title": "Enterprise Time & Attendance",
+      "category": "security",
+      "image": "https://unsplash.com",
+      "description": "Improve workplace efficiency and productivity with real-time attendance tracking software that renders instant results for on-the-spot management decision making."
+    }
+  ]
+}
