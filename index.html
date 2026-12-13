@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bit-Expert Technology | Enterprise IT, Data Center &amp; Cybersecurity Ghana</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
 </head>
 <body>
-
   <div class="topbar">
     <div class="topbar-in">
       <span class="gold">TOGETHER WE MAKE IT PERFECT</span>
@@ -17,17 +17,17 @@
 
   <nav class="nav">
     <div class="nav-in">
-      <button class="logo" onclick="openTab('home')"><span class="logo-dot"></span>BIT-EXPERT <span>TECHNOLOGY</span></button>
+      <button class="logo" data-tab="home"><span class="logo-dot"></span>BIT-EXPERT <span>TECHNOLOGY</span></button>
       <div class="nav-links">
-        <button id="btn-home" class="nav-btn active" onclick="openTab('home')">Home</button>
-        <button id="btn-about" class="nav-btn" onclick="openTab('about')">About Us</button>
-        <button id="btn-services" class="nav-btn" onclick="openTab('services')">IT &amp; Cyber Solutions</button>
-        <button id="btn-contact" class="nav-btn" onclick="openTab('contact')">24/7 Support &amp; Contact</button>
+        <button id="btn-home" class="nav-btn active" data-tab="home">Home</button>
+        <button id="btn-about" class="nav-btn" data-tab="about">About Us</button>
+        <button id="btn-services" class="nav-btn" data-tab="services">IT &amp; Cyber Solutions</button>
+        <button id="btn-contact" class="nav-btn" data-tab="contact">24/7 Support &amp; Contact</button>
       </div>
     </div>
   </nav>
 
-  <!-- PAGE 1: HOME -->
+  <!-- HOME -->
   <div id="page-home" class="tab-page">
     <section class="hero">
       <img class="hero-bg" data-photo="1558494949-ef010cbdcc31" alt="Enterprise Data Center" />
@@ -37,8 +37,8 @@
           <h1>Bit-Expert is the Best Choice for All Network &amp; IT Services</h1>
           <p>Enterprise data center infrastructure, cybersecurity, digital forensics, data recovery, fiber optics, and 24/7 managed IT support across Ghana.</p>
           <div class="btn-row">
-            <button class="btn-primary" onclick="openTab('services')">Explore IT &amp; Cyber Solutions</button>
-            <button class="btn-light" onclick="openTab('contact')">Request Technical Assessment</button>
+            <button class="btn-primary" data-tab="services">Explore IT &amp; Cyber Solutions</button>
+            <button class="btn-light" data-tab="contact">Request Technical Assessment</button>
           </div>
         </div>
         <div class="hero-card">
@@ -62,7 +62,7 @@
     </section>
   </div>
 
-  <!-- PAGE 2: ABOUT US -->
+  <!-- ABOUT US -->
   <div id="page-about" class="tab-page" style="display:none;">
     <section class="section two-col">
       <div>
@@ -87,57 +87,39 @@
     </section>
   </div>
 
-  <!-- PAGE 3: IT & CYBER SOLUTIONS -->
+  <!-- SOLUTIONS -->
   <div id="page-services" class="tab-page" style="display:none;">
     <section class="section">
       <div style="text-align:center;">
         <span class="eyebrow">Core Capabilities</span>
         <h2 class="sec-title">IT Infrastructure, Cybersecurity &amp; Digital Forensics</h2>
       </div>
-      <div class="filter-row">
-        <button class="f-btn active" onclick="filterSrv('all', this)">All IT Solutions</button>
-        <button class="f-btn" onclick="filterSrv('network', this)">Data Center, Fiber &amp; VoIP</button>
-        <button class="f-btn" onclick="filterSrv('security', this)">Cybersecurity &amp; CCTV</button>
-        <button class="f-btn" onclick="filterSrv('forensics', this)">Data Recovery &amp; Forensics</button>
+      <div id="filter-bar" class="filter-row"></div>
+      <div id="srv-grid" class="srv-grid"></div>
+    </section>
+  </div>
+
+  <!-- CONTACT & 24/7 SUPPORT -->
+  <div id="page-contact" class="tab-page" style="display:none;">
+    <section class="section">
+      <div class="banner-dark">
+        <span class="gold">24/7 INCIDENT &amp; FIELD RESPONSE</span>
+        <h2>24/7 Customer Care &amp; Rapid Field Engineering</h2>
+        <p>Bit-Expert provides a twenty-four (24) hour, seven (7) days a week customer care and rapid field engineering response desk to resolve technical incidents immediately and keep your business operations uninterrupted.</p>
       </div>
-      <div class="srv-grid">
-        <div class="srv-card" data-cat="network" onclick="askQuote('Enterprise Data Center & Server Infrastructure')">
-          <img data-photo="1558494949-ef010cbdcc31" alt="Data Center" />
-          <div class="srv-body"><div><h4>Enterprise Data Center &amp; Server Infrastructure</h4><p>End-to-end design, rack mounting, server virtualization (VMware/Dell/HP), power redundancy, and cooling for zero-downtime operations.</p></div><span class="srv-link">Request Service &rarr;</span></div>
+      <div class="two-col">
+        <div class="card-white">
+          <h3>Contact Our Accra Engineering Desk</h3>
+          <p style="margin-top:12px;"><strong>Location:</strong> Accra, Ghana</p>
+          <p><strong>Phone / WhatsApp:</strong> +233 XX XXX XXXX</p>
+          <p><strong>Email:</strong> info@bxtghana.com</p>
+          <p><strong>Support Hours:</strong> 24 Hours / 7 Days a Week</p>
         </div>
-        <div class="srv-card" data-cat="security" onclick="askQuote('Cybersecurity & Penetration Testing')">
-          <img data-photo="1550751827-4bd374c3f58b" alt="Cybersecurity" />
-          <div class="srv-body"><div><h4>Cybersecurity &amp; Penetration Testing</h4><p>Dynamic and static vulnerability assessments, firewall hardening, intrusion prevention, and ethical penetration testing against backdoors.</p></div><span class="srv-link">Request Service &rarr;</span></div>
-        </div>
-        <div class="srv-card" data-cat="forensics" onclick="askQuote('Data Recovery & Disaster Resilience')">
-          <img data-photo="1597852074816-d933c2d293f3" alt="Data Recovery" />
-          <div class="srv-body"><div><h4>Data Recovery &amp; Disaster Resilience</h4><p>Rapid recovery of critical business data from failed RAID arrays, damaged servers, corrupted databases, and ransomware incidents.</p></div><span class="srv-link">Request Service &rarr;</span></div>
-        </div>
-        <div class="srv-card" data-cat="forensics" onclick="askQuote('Digital Forensics & Incident Response')">
-          <img data-photo="1563986768609-322da13575f3" alt="Digital Forensics" />
-          <div class="srv-body"><div><h4>Digital Forensics &amp; Incident Response</h4><p>Forensic acquisition, log analysis, malware investigation, and chain-of-custody digital evidence reporting to trace security breaches.</p></div><span class="srv-link">Request Service &rarr;</span></div>
-        </div>
-        <div class="srv-card" data-cat="network" onclick="askQuote('Structured Network Cabling & Fiber Optics')">
-          <img data-photo="1544197150-b99a580bb7a8" alt="Fiber Optics" />
-          <div class="srv-body"><div><h4>Structured Network Cabling &amp; Fiber Optics</h4><p>High-speed glass-core fiber optic backbones and certified Cat6/Cat6A copper cabling tested with Fluke analyzers to maximize bandwidth.</p></div><span class="srv-link">Request Service &rarr;</span></div>
-        </div>
-        <div class="srv-card" data-cat="security" onclick="askQuote('CCTV Surveillance & Biometric Access Control')">
-          <img data-photo="1557597774-9d273605dfa9" alt="CCTV Security" />
-          <div class="srv-body"><div><h4>CCTV Surveillance &amp; Biometric Access Control</h4><p>Design, installation, and maintenance of IP video surveillance, biometric door access control, intruder alarms, and time &amp; attendance.</p></div><span class="srv-link">Request Service &rarr;</span></div>
-        </div>
-        <div class="srv-card" data-cat="network" onclick="askQuote('Cloud Infrastructure & Hybrid Collaboration')">
-          <img data-photo="1451187580459-43490279c0fa" alt="Cloud Servers" />
-          <div class="srv-body"><div><h4>Cloud Infrastructure &amp; Hybrid Collaboration</h4><p>Secure on- and off-premises cloud architecture delivering encrypted data security, scalability, mobility, and full administrative control.</p></div><span class="srv-link">Request Service &rarr;</span></div>
-        </div>
-        <div class="srv-card" data-cat="network" onclick="askQuote('IP Phone Systems (VoIP & Hosted PBX)')">
-          <img data-photo="1520333789090-1afc82db536a" alt="VoIP Telephony" />
-          <div class="srv-body"><div><h4>IP Phone Systems (VoIP &amp; Hosted PBX)</h4><p>Modern enterprise VoIP telephony and SIP trunking that replaces legacy PBX closets and lowers local and international call costs.</p></div><span class="srv-link">Request Service &rarr;</span></div>
-        </div>
+        <div id="contact-form-slot" class="card-white"></div>
       </div>
     </section>
   </div>
 
-  <!-- PAGE 4: 24/7 SUPPORT & CONTACT -->
-  <div id="page-contact" class="tab-page" style="display:none;">
-    <section class="section">
-      <div class="banner-dark">
+  <footer class="footer">&copy; 2026 Bit-Expert Technology (bxtghana.com). Together We Make It Perfect.</footer>
+</body>
+</html>
