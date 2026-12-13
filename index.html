@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bit-Expert Technology | Network, Security & IT Solutions Ghana</title>
+  <script src="app.js" defer></script>
   <style>
     html { scroll-behavior: smooth; }
     .tech-grid {
@@ -17,10 +18,10 @@
     .glow-orb { animation: pulseGlow 6s ease-in-out infinite; }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-sky-500 selection:text-white">
+<body class="bg-slate-950 text-slate-200 font-sans antialiased">
 
-  <!-- Glassmorphic Navbar -->
-  <nav class="bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80 sticky top-0 z-50">
+  <!-- Navbar -->
+  <nav class="bg-slate-950/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
       <a href="#" class="flex items-center space-x-2">
         <span class="w-3 h-3 rounded-full bg-sky-400 animate-ping"></span>
@@ -31,7 +32,7 @@
         <a href="#services" class="hover:text-sky-400 transition">Solutions</a>
         <a href="#vendors" class="hover:text-sky-400 transition">Partners</a>
         <a href="#support" class="hover:text-sky-400 transition">24/7 Care</a>
-        <a href="#contact" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-5 py-2 rounded-full shadow-lg shadow-sky-500/25 transition">Get a Quote</a>
+        <a href="#contact" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-5 py-2 rounded-full shadow-lg transition">Get a Quote</a>
       </div>
       <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white p-2" aria-label="Menu">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -46,11 +47,11 @@
     </div>
   </nav>
 
-  <!-- Dynamic Hero Section -->
-  <header class="relative overflow-hidden tech-grid py-24 md:py-32 px-4 border-b border-slate-800/70">
-    <div class="glow-orb absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[540px] bg-sky-500/20 rounded-full blur-3xl pointer-events-none"></div>
+  <!-- Hero -->
+  <header class="relative overflow-hidden tech-grid py-24 md:py-32 px-4 border-b border-slate-800">
+    <div class="glow-orb absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[520px] bg-sky-500/20 rounded-full blur-3xl pointer-events-none"></div>
     <div class="relative max-w-5xl mx-auto text-center">
-      <div class="inline-flex items-center space-x-2 bg-slate-900/90 border border-sky-500/30 text-sky-300 text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest mb-6 shadow-md">
+      <div class="inline-flex items-center space-x-2 bg-slate-900 border border-sky-500/30 text-sky-300 text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest mb-6">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span id="hero-badge">Together We Make It Perfect</span>
       </div>
@@ -61,12 +62,12 @@
         Certified IT infrastructure, cybersecurity, fiber optics, surveillance, and enterprise consulting solutions across Ghana.
       </p>
       <div class="flex flex-col sm:flex-row justify-center gap-4 mb-16">
-        <a href="#services" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-8 py-4 rounded-xl shadow-xl shadow-sky-500/20 hover:-translate-y-0.5 transition-all">Explore Our Solutions</a>
-        <a href="#contact" class="bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 hover:border-sky-500/50 font-semibold px-8 py-4 rounded-xl transition-all">Book Free Consultation</a>
+        <a href="#services" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-8 py-4 rounded-xl shadow-xl hover:-translate-y-0.5 transition">Explore Our Solutions</a>
+        <a href="#contact" class="bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 hover:border-sky-500 font-semibold px-8 py-4 rounded-xl transition">Book Free Consultation</a>
       </div>
 
-      <!-- Trust Metrics Bar -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto bg-slate-900/80 backdrop-blur border border-slate-800 p-6 rounded-2xl">
+      <!-- Metrics -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto bg-slate-900/90 border border-slate-800 p-6 rounded-2xl">
         <div>
           <div class="text-2xl md:text-3xl font-extrabold text-sky-400">24/7</div>
           <div class="text-xs text-slate-400 uppercase tracking-wider mt-1">Rapid Field Support</div>
@@ -87,8 +88,8 @@
     </div>
   </header>
 
-  <!-- About, Aim & Objectives -->
-  <section id="about" class="reveal opacity-0 translate-y-6 transition-all duration-700 py-24 px-4 max-w-7xl mx-auto">
+  <!-- About & Vendors -->
+  <section id="about" class="py-24 px-4 max-w-7xl mx-auto">
     <div class="grid lg:grid-cols-2 gap-12 items-center">
       <div>
         <span class="text-xs font-bold text-sky-400 uppercase tracking-widest">Who We Are</span>
@@ -96,7 +97,7 @@
         <p id="about-text" class="text-slate-300 leading-relaxed mb-6">
           Bit-Expert Technology is a company registered under the laws of Ghana, specializing in business support services and logistics supply. Managed and run by certified professionals with relevant training and rich, varied experience, we assure clients of complete job satisfaction on every contract executed.
         </p>
-        <div class="bg-gradient-to-r from-sky-950/60 to-slate-900 border-l-4 border-sky-400 p-6 rounded-r-xl">
+        <div class="bg-slate-900 border-l-4 border-sky-400 p-6 rounded-r-xl">
           <h3 class="font-bold text-white mb-2">Our Core Objective</h3>
           <p id="objectives-text" class="text-sm text-slate-300 leading-relaxed">
             Bit-Expert Technology is dedicated to providing high-quality network devices. We consider our reputation to be our foremost asset—maintained by ensuring continuous customer satisfaction through reliable, top-tier job delivery.
@@ -104,31 +105,43 @@
         </div>
       </div>
 
-      <div id="vendors" class="bg-slate-900/90 p-8 md:p-10 rounded-3xl border border-slate-800 shadow-2xl">
+      <div id="vendors" class="bg-slate-900 p-8 md:p-10 rounded-3xl border border-slate-800 shadow-2xl">
         <span class="text-xs font-bold text-sky-400 uppercase tracking-widest">Our Aim & Ecosystem</span>
         <h3 class="text-2xl font-bold text-white mt-2 mb-4">Multi-Vendor Infrastructure & Security Architecture</h3>
         <p id="aim-text" class="text-slate-400 text-sm leading-relaxed mb-7">
           Our consulting services focus on implementing, supporting, and maintaining IT and network infrastructures—including design reviews, network and security design, configurations, operation, troubleshooting, and maintenance across leading vendors:
         </p>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500/50 text-center py-3 px-4 rounded-xl text-sm font-bold text-slate-200 transition">Cisco</div>
-          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500/50 text-center py-3 px-4 rounded-xl text-sm font-bold text-slate-200 transition">IronPort</div>
-          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500/50 text-center py-3 px-4 rounded-xl text-sm font-bold text-slate-200 transition">Bluecoat</div>
-          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500/50 text-center py-3 px-4 rounded-xl text-sm font-bold text-slate-200 transition">Extreme</div>
-          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500/50 text-center py-3 px-4 rounded-xl text-sm font-bold text-slate-200 transition">Cyberoam</div>
-          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500/50 text-center py-3 px-4 rounded-xl text-sm font-bold text-slate-200 transition">VMware</div>
-          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500/50 text-center py-3 px-4 rounded-xl text-sm font-bold text-slate-200 transition">HP</div>
-          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500/50 text-center py-3 px-4 rounded-xl text-sm font-bold text-slate-200 transition">Dell</div>
-          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500/50 text-center py-3 px-4 rounded-xl text-sm font-bold text-slate-200 transition">Fluke</div>
-          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500/50 text-center py-3 px-4 rounded-xl text-sm font-bold text-slate-200 transition col-span-2 sm:col-span-1">Symantec</div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-center text-sm font-bold text-slate-200">
+          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500 py-3 rounded-xl transition">Cisco</div>
+          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500 py-3 rounded-xl transition">IronPort</div>
+          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500 py-3 rounded-xl transition">Bluecoat</div>
+          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500 py-3 rounded-xl transition">Extreme</div>
+          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500 py-3 rounded-xl transition">Cyberoam</div>
+          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500 py-3 rounded-xl transition">VMware</div>
+          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500 py-3 rounded-xl transition">HP</div>
+          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500 py-3 rounded-xl transition">Dell</div>
+          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500 py-3 rounded-xl transition">Fluke</div>
+          <div class="bg-slate-950 border border-slate-800 hover:border-sky-500 py-3 rounded-xl transition col-span-2 sm:col-span-1">Symantec</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Services Grid -->
-  <section id="services" class="reveal opacity-0 translate-y-6 transition-all duration-700 py-24 bg-slate-900/40 border-y border-slate-800/80 px-4">
+  <!-- Services Grid -->
+  <section id="services" class="py-24 bg-slate-900/50 border-y border-slate-800 px-4">
     <div class="max-w-7xl mx-auto">
       <div class="text-center max-w-3xl mx-auto mb-16">
         <span class="text-xs font-bold text-sky-400 uppercase tracking-widest">What We Deliver</span>
         <h2 class="text-3xl md:text-5xl font-extrabold text-white mt-2 mb-4">Enterprise Technology & Security Solutions</h2>
+        <p class="text-slate-400">Click any service below to request a tailored assessment or project quote.</p>
+      </div>
+      <div id="services-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- 24/7 Support -->
+  <section id="support" class="py-20 bg-gradient-to-r from-sky-600 to-blue-700 text-white px-4">
+    <div class="max-w-5xl mx-auto text-center">
+      <span class="inline-block bg-white/15 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">Always Online &bull; Zero Downtime Focus</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-4">24/7 Customer Care & Rapid Field Response</h2>
+      <p id="support-text" class="text-lg text-sky-100 max-w-3xl mx-auto mb-8">
