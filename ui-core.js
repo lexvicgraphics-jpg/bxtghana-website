@@ -33,6 +33,7 @@ window.SITE = {};
   var pages = { home: mk('div'), services: mk('div'), about: mk('div'), contact: mk('div') };
   pages.services.style.display = 'none'; pages.about.style.display = 'none'; pages.contact.style.display = 'none';
   app.appendChild(pages.home); app.appendChild(pages.services); app.appendChild(pages.about); app.appendChild(pages.contact);
+  window.SITE.pages = pages;
 
   window.SITE.go = function(id) {
     Object.keys(pages).forEach(function(k) { pages[k].style.display = (k === id) ? 'block' : 'none'; });
@@ -146,4 +147,4 @@ window.SITE = {};
     bd.appendChild(btn); card.appendChild(iw); card.appendChild(bd); featGrid.appendChild(card);
   });
   wrap.appendChild(featGrid); sWhite.appendChild(wrap); pages.home.appendChild(sWhite);
-
+})();
