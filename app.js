@@ -1,104 +1,128 @@
-var tw = document.createElement('script');
-tw.src = atob('aHR0cHM6Ly9jZG4udGFpbHdpbmRjc3MuY29t');
-document.head.appendChild(tw);
+(function() {
+  var tw = document.createElement('script');
+  tw.src = atob('aHR0cHM6Ly9jZG4udGFpbHdpbmRjc3MuY29t');
+  document.head.appendChild(tw);
 
-var ni = document.createElement('script');
-ni.src = atob('aHR0cHM6Ly9pZGVudGl0eS5uZXRsaWZ5LmNvbS92MS9uZXRsaWZ5LWlkZW50aXR5LXdpZGdldC5qcw==');
-ni.onload = function() {
-  if (window.netlifyIdentity) {
-    window.netlifyIdentity.on("init", function(user) {
-      if (!user) {
-        window.netlifyIdentity.on("login", function() {
-          document.location.href = "/admin/";
-        });
-      }
-    });
-  }
-};
-document.head.appendChild(ni);
-
-document.getElementById('year').textContent = new Date().getFullYear();
-
-// Mobile menu toggle
-var menuBtn = document.getElementById('mobile-menu-btn');
-var mobileMenu = document.getElementById('mobile-menu');
-if (menuBtn && mobileMenu) {
-  menuBtn.addEventListener('click', function() {
-    mobileMenu.classList.toggle('hidden');
-  });
-}
-
-// Service icons SVG set
-var icons = [
-  '<svg class="w-7 h-7 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>',
-  '<svg class="w-7 h-7 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>',
-  '<svg class="w-7 h-7 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>',
-  '<svg class="w-7 h-7 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>',
-  '<svg class="w-7 h-7 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>',
-  '<svg class="w-7 h-7 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>',
-  '<svg class="w-7 h-7 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>',
-  '<svg class="w-7 h-7 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
-];
-
-window.selectService = function(title) {
-  var msgBox = document.getElementById('inquiry-message');
-  if (msgBox) {
-    msgBox.value = 'Hello Bit-Expert Team, I would like a consultation/quote regarding: ' + title;
-  }
-  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-};
-
-fetch('content.json')
-  .then(function(res) { return res.json(); })
-  .then(function(data) {
-    if (data.heroBadge) document.getElementById('hero-badge').textContent = data.heroBadge;
-    if (data.heroTitle) document.getElementById('hero-title').textContent = data.heroTitle;
-    if (data.heroSubtitle) document.getElementById('hero-subtitle').textContent = data.heroSubtitle;
-    if (data.aboutHeading) document.getElementById('about-heading').textContent = data.aboutHeading;
-    if (data.aboutText) document.getElementById('about-text').textContent = data.aboutText;
-    if (data.objectivesText) document.getElementById('objectives-text').textContent = data.objectivesText;
-    if (data.aimText) document.getElementById('aim-text').textContent = data.aimText;
-    if (data.supportText) document.getElementById('support-text').textContent = data.supportText;
-    if (data.address) document.getElementById('contact-address').textContent = data.address;
-    if (data.phone) {
-      document.getElementById('contact-phone').textContent = data.phone;
-      var cleanPhone = data.phone.replace(/[^0-9]/g, '');
-      var waBtn = document.getElementById('whatsapp-btn');
-      if (waBtn && cleanPhone.length > 7) {
-        waBtn.href = 'https://wa.me' + cleanPhone;
-      }
+  var ni = document.createElement('script');
+  ni.src = atob('aHR0cHM6Ly9pZGVudGl0eS5uZXRsaWZ5LmNvbS92MS9uZXRsaWZ5LWlkZW50aXR5LXdpZGdldC5qcw==');
+  ni.onload = function() {
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", function(user) {
+        if (!user) {
+          window.netlifyIdentity.on("login", function() {
+            document.location.href = "/admin/";
+          });
+        }
+      });
     }
-    if (data.email) document.getElementById('contact-email').textContent = data.email;
+  };
+  document.head.appendChild(ni);
 
-    if (data.services && Array.isArray(data.services)) {
-      var container = document.getElementById('services-container');
-      container.innerHTML = data.services.map(function(s, idx) {
-        var icon = icons[idx % icons.length];
-        var safeTitle = s.title.replace(/'/g, "\\'");
-        return '<div class="group bg-slate-900/90 border border-slate-800 hover:border-sky-500/60 p-7 rounded-2xl shadow-lg hover:shadow-sky-500/10 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">' +
-               '<div>' +
-                 '<div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">' + icon + '</div>' +
-                 '<h4 class="text-xl font-bold text-white mb-3 group-hover:text-sky-400 transition-colors">' + s.title + '</h4>' +
-                 '<p class="text-slate-400 text-sm leading-relaxed mb-6">' + s.description + '</p>' +
-               '</div>' +
-               '<button onclick="selectService(\'' + safeTitle + '\')" class="inline-flex items-center text-xs font-semibold uppercase tracking-wider text-sky-400 hover:text-sky-300 transition">' +
-                 'Request This Service <span class="ml-1.5 group-hover:translate-x-1 transition-transform">&rarr;</span>' +
-               '</button>' +
-               '</div>';
-      }).join('');
-    }
-  });
+  var heroImg = 'https://unsplash.com';
+  var aboutImg = 'https://unsplash.com';
 
-// Scroll reveal animation
-var observer = new IntersectionObserver(function(entries) {
-  entries.forEach(function(entry) {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('opacity-100', 'translate-y-0');
-      entry.target.classList.remove('opacity-0', 'translate-y-6');
-    }
-  });
-}, { threshold: 0.1 });
+  var root = document.getElementById('root');
+  root.innerHTML = [
+    '<nav class="bg-slate-950/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">',
+      '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">',
+        '<a href="#" class="flex items-center space-x-2.5">',
+          '<span class="w-3 h-3 rounded-full bg-sky-400 animate-ping"></span>',
+          '<span class="text-xl font-extrabold tracking-wider text-white">BIT-EXPERT <span class="text-sky-400 font-light">TECHNOLOGY</span></span>',
+        '</a>',
+        '<div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">',
+          '<a href="#about" class="hover:text-sky-400 transition">About Us</a>',
+          '<a href="#services" class="hover:text-sky-400 transition">Solutions</a>',
+          '<a href="#vendors" class="hover:text-sky-400 transition">Partners</a>',
+          '<a href="#support" class="hover:text-sky-400 transition">24/7 Care</a>',
+          '<a href="#contact" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-5 py-2 rounded-full transition">Get a Quote</a>',
+        '</div>',
+      '</div>',
+    '</nav>',
 
-document.querySelectorAll('.reveal').forEach(function(el) {
-  observer.observe(el);
-});
+    '<header class="relative overflow-hidden py-24 md:py-32 px-4 border-b border-slate-800">',
+      '<img src="' + heroImg + '" alt="Enterprise Network Infrastructure" class="absolute inset-0 w-full h-full object-cover opacity-20" />',
+      '<div class="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/85 to-slate-950"></div>',
+      '<div class="relative max-w-5xl mx-auto text-center">',
+        '<div class="inline-flex items-center space-x-2 bg-slate-900/90 border border-sky-500/40 text-sky-300 text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest mb-6">',
+          '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>',
+          '<span id="hero-badge">Together We Make It Perfect</span>',
+        '</div>',
+        '<h1 id="hero-title" class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">Bit-Expert is the Best Choice for All Network Services</h1>',
+        '<p id="hero-subtitle" class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed">Certified IT infrastructure, cybersecurity, fiber optics, surveillance, and enterprise consulting solutions across Ghana.</p>',
+        '<div class="flex flex-col sm:flex-row justify-center gap-4 mb-16">',
+          '<a href="#services" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-8 py-4 rounded-xl shadow-xl hover:-translate-y-0.5 transition">Explore Our Solutions</a>',
+          '<a href="#contact" class="bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 hover:border-sky-500 font-semibold px-8 py-4 rounded-xl transition">Book Consultation</a>',
+        '</div>',
+        '<div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto bg-slate-900/90 backdrop-blur border border-slate-800 p-6 rounded-2xl">',
+          '<div><div class="text-2xl md:text-3xl font-extrabold text-sky-400">24/7</div><div class="text-xs text-slate-400 uppercase mt-1">Customer Care & Field Team</div></div>',
+          '<div><div class="text-2xl md:text-3xl font-extrabold text-sky-400">10+</div><div class="text-xs text-slate-400 uppercase mt-1">Global Tech Partners</div></div>',
+          '<div><div class="text-2xl md:text-3xl font-extrabold text-sky-400">100%</div><div class="text-xs text-slate-400 uppercase mt-1">Certified Professionals</div></div>',
+          '<div><div class="text-2xl md:text-3xl font-extrabold text-emerald-400">Ghana</div><div class="text-xs text-slate-400 uppercase mt-1">Registered & Trusted</div></div>',
+        '</div>',
+      '</div>',
+    '</header>',
+
+    '<section id="about" class="py-24 px-4 max-w-7xl mx-auto">',
+      '<div class="grid lg:grid-cols-2 gap-12 items-center">',
+        '<div>',
+          '<span class="text-xs font-bold text-sky-400 uppercase tracking-widest">Company History</span>',
+          '<h2 id="about-heading" class="text-3xl md:text-4xl font-bold text-white mt-2 mb-5">Registered & Certified Professionals in Ghana</h2>',
+          '<p id="about-text" class="text-slate-300 leading-relaxed mb-6"></p>',
+          '<div class="bg-slate-900 border-l-4 border-sky-400 p-6 rounded-r-xl mb-6">',
+            '<h3 class="font-bold text-white mb-2">Our Objectives</h3>',
+            '<p id="objectives-text" class="text-sm text-slate-300 leading-relaxed"></p>',
+          '</div>',
+          '<div id="vendors" class="bg-slate-900/70 p-6 rounded-2xl border border-slate-800">',
+            '<h3 class="text-sm font-bold text-sky-400 uppercase tracking-wider mb-3">Our Aim & Multi-Vendor Expertise</h3>',
+            '<p id="aim-text" class="text-xs text-slate-400 leading-relaxed mb-4"></p>',
+            '<div class="flex flex-wrap gap-2 text-xs font-bold text-slate-200">',
+              ['Cisco','IronPort','Bluecoat','Extreme','Cyberoam','VMware','HP','Dell','Fluke','Symantec'].map(function(v) {
+                return '<span class="bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-lg">' + v + '</span>';
+              }).join(''),
+            '</div>',
+          '</div>',
+        '</div>',
+        '<div class="relative">',
+          '<img src="' + aboutImg + '" alt="IT Engineers at Work" class="rounded-3xl shadow-2xl border border-slate-800 object-cover w-full h-[460px]" />',
+          '<div class="absolute -bottom-6 left-6 right-6 bg-slate-900/95 backdrop-blur border border-slate-700 p-5 rounded-2xl shadow-xl">',
+            '<div class="text-sky-400 font-bold text-sm">Together We Make It Perfect</div>',
+            '<div class="text-xs text-slate-300 mt-1">Delivering end-to-end business support, logistics supply, security, and enterprise IT infrastructure across Ghana.</div>',
+          '</div>',
+        '</div>',
+      '</div>',
+    '</section>',
+
+    '<section id="services" class="py-24 bg-slate-900/40 border-y border-slate-800 px-4">',
+      '<div class="max-w-7xl mx-auto">',
+        '<div class="text-center max-w-3xl mx-auto mb-10">',
+          '<span class="text-xs font-bold text-sky-400 uppercase tracking-widest">What We Do</span>',
+          '<h2 class="text-3xl md:text-5xl font-extrabold text-white mt-2 mb-4">Enterprise Technology & Security Solutions</h2>',
+          '<p class="text-slate-400 text-sm">Filter by category or click any solution to inspect full details and request a consultation.</p>',
+        '</div>',
+        '<div id="filter-bar" class="flex flex-wrap justify-center gap-3 mb-12">',
+          '<button data-cat="all" class="filter-btn bg-sky-500 text-slate-950 font-bold px-5 py-2 rounded-full text-sm transition">All Solutions</button>',
+          '<button data-cat="network" class="filter-btn bg-slate-900 text-slate-300 hover:text-white border border-slate-700 px-5 py-2 rounded-full text-sm transition">Network, Fiber & VoIP</button>',
+          '<button data-cat="security" class="filter-btn bg-slate-900 text-slate-300 hover:text-white border border-slate-700 px-5 py-2 rounded-full text-sm transition">Cybersecurity & CCTV</button>',
+          '<button data-cat="cloud" class="filter-btn bg-slate-900 text-slate-300 hover:text-white border border-slate-700 px-5 py-2 rounded-full text-sm transition">Cloud & Hospital Consultancy</button>',
+        '</div>',
+        '<div id="services-container" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6"></div>',
+      '</div>',
+    '</section>',
+
+    '<section id="support" class="py-20 bg-gradient-to-r from-sky-600 to-blue-700 text-white px-4">',
+      '<div class="max-w-5xl mx-auto text-center">',
+        '<span class="inline-block bg-white/15 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">24 Hours &bull; 7 Days a Week</span>',
+        '<h2 class="text-3xl md:text-4xl font-extrabold mb-4">Customer Care & Rapid Field Team Response</h2>',
+        '<p id="support-text" class="text-lg text-sky-100 max-w-3xl mx-auto mb-8"></p>',
+        '<a href="#contact" class="inline-block bg-slate-950 hover:bg-slate-900 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition">Lodge a Request / Contact Support</a>',
+      '</div>',
+    '</section>',
+
+    '<footer id="contact" class="bg-slate-950 text-slate-300 py-20 px-4 border-t border-slate-800">',
+      '<div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 pb-12 border-b border-slate-800">',
+        '<div>',
+          '<span class="text-xs font-bold text-sky-400 uppercase tracking-widest">Contact Us</span>',
+          '<h3 class="text-3xl font-bold text-white mt-2 mb-4">Start Your Project With Bit-Expert</h3>',
+          '<p class="text-slate-400 mb-6 text-sm leading-relaxed">Whether you need structured network cabling, fiber optics, penetration testing, CCTV surveillance, VoIP phones, or hospital management consultancy, our team is ready 24/7.</p>',
+          '<ul class="space-y-3 text-sm">',
+            '<li><strong class="text-white">Location:</strong> <span id="contact-address">Accra, Ghana</span></li>',
