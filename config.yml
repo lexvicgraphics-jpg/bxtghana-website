@@ -1,0 +1,32 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "site_content"
+    label: "Website Content"
+    files:
+      - label: "Homepage & Services"
+        name: "homepage"
+        file: "content.json"
+        fields:
+          - { label: "Top Tagline", name: "heroBadge", widget: "string" }
+          - { label: "Main Headline", name: "heroTitle", widget: "string" }
+          - { label: "Hero Subtitle", name: "heroSubtitle", widget: "text" }
+          - { label: "About Heading", name: "aboutHeading", widget: "string" }
+          - { label: "Company History", name: "aboutText", widget: "text" }
+          - { label: "Our Objectives", name: "objectivesText", widget: "text" }
+          - { label: "Our Aim", name: "aimText", widget: "text" }
+          - { label: "24/7 Support Text", name: "supportText", widget: "text" }
+          - { label: "Office Address", name: "address", widget: "string" }
+          - { label: "Phone / WhatsApp", name: "phone", widget: "string" }
+          - { label: "Email Address", name: "email", widget: "string" }
+          - label: "Services List"
+            name: "services"
+            widget: "list"
+            fields:
+              - { label: "Service Title", name: "title", widget: "string" }
+              - { label: "Service Description", name: "description", widget: "text" }
