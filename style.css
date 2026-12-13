@@ -1,7 +1,6 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #ffffff; color: #1e293b; line-height: 1.65; overflow-x: hidden; }
 
-/* Top Institutional Utility Strip */
 .top-strip { background: #f0f9ff; border-bottom: 1px solid #bae6fd; color: #0369a1; font-size: 12px; padding: 9px 24px; }
 .top-in, .nav-in, .wrap { max-width: 1240px; margin: 0 auto; }
 .top-in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-weight: 700; }
@@ -9,7 +8,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
 .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #0284c7; box-shadow: 0 0 8px #0284c7; animation: pulseDot 1.5s infinite; }
 @keyframes pulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(1.4); } }
 
-/* Crisp White Navbar with Sea Blue Brand */
 .nav { position: sticky; top: 0; z-index: 900; background: #ffffff; border-bottom: 1px solid #e2e8f0; box-shadow: 0 2px 14px rgba(0, 119, 182, 0.07); padding: 16px 24px; }
 .nav-in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
 .brand { background: none; border: none; color: #0077b6; font-size: 22px; font-weight: 900; letter-spacing: -0.4px; display: flex; align-items: center; gap: 11px; cursor: pointer; }
@@ -23,27 +21,25 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
 .edit-toggle { background: #fffbeb; border: 1px solid #fcd34d; color: #b45309; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; transition: 0.2s; margin-left: 6px; }
 .edit-toggle.editing { background: #0077b6; border-color: #0077b6; color: #ffffff; }
 
-/* Bright Split Hero with Flashing African IT Engineer Frame */
-.hero { background: linear-gradient(to right, #f0f9ff 0%, #ffffff 100%); border-bottom: 1px solid #e2e8f0; padding: 64px 24px; }
-.hero-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+.hero { background: linear-gradient(to bottom, #f0f9ff 0%, #ffffff 100%); border-bottom: 1px solid #e2e8f0; padding: 64px 24px; }
+.hero-grid { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 40px; }
 .eyebrow { display: inline-block; color: #0077b6; font-size: 12px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 14px; }
 .hero h1 { font-size: 46px; font-weight: 900; line-height: 1.14; color: #0f172a; letter-spacing: -0.8px; margin-bottom: 18px; }
-.hero p { font-size: 17px; color: #475569; max-width: 560px; margin-bottom: 30px; }
-.cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero p { font-size: 17px; color: #475569; max-width: 680px; margin: 0 auto 30px; }
+.cta-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
 .btn-sea { background: #0077b6; color: #ffffff; border: none; padding: 14px 28px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(0, 119, 182, 0.28); transition: 0.2s; }
 .btn-sea:hover { background: #005f92; transform: translateY(-2px); }
 .btn-outline { background: #ffffff; color: #0077b6; border: 2px solid #0077b6; padding: 12px 26px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; }
 .btn-outline:hover { background: #f0f9ff; }
 
-.hero-frame { position: relative; background: #ffffff; border: 1px solid #bae6fd; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 45px rgba(0, 119, 182, 0.14); }
+.hero-frame { width: 100%; position: relative; background: #ffffff; border: 1px solid #bae6fd; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 45px rgba(0, 119, 182, 0.14); text-align: left; }
 .hero-flash-badge { position: absolute; top: 14px; left: 14px; z-index: 5; background: rgba(255, 255, 255, 0.94); color: #0077b6; border: 1px solid #7dd3fc; font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 99px; letter-spacing: 0.8px; text-transform: uppercase; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-.hero-frame img { width: 100%; height: 330px; object-fit: cover; display: block; transition: opacity 0.45s ease, transform 0.6s ease; }
+.hero-frame img { width: 100%; height: 420px; object-fit: cover; display: block; transition: opacity 0.45s ease, transform 0.6s ease; }
 .hero-frame:hover img { transform: scale(1.03); }
 .hero-caption { padding: 20px 24px; border-top: 4px solid #0077b6; background: #ffffff; }
-.hero-caption strong { color: #0077b6; font-size: 16px; display: block; margin-bottom: 4px; }
-.hero-caption span { color: #475569; font-size: 13.5px; }
+.hero-caption strong { color: #0077b6; font-size: 17px; display: block; margin-bottom: 4px; }
+.hero-caption span { color: #475569; font-size: 14px; }
 
-/* Flashing Vendor Logos Strip on Home */
 .vendor-bar { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 26px 0; overflow: hidden; }
 .vendor-label { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: #64748b; margin-bottom: 16px; }
 .vendor-track { display: flex; gap: 18px; width: max-content; animation: slideVendors 26s linear infinite; }
@@ -53,7 +49,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
 .v-card:nth-child(even) { animation-delay: 1.9s; }
 @keyframes flashBorder { 0%,100% { border-color: #e2e8f0; box-shadow: none; } 50% { border-color: #0077b6; box-shadow: 0 0 16px rgba(0, 119, 182, 0.22); } }
 
-/* Clean Editorial Sections & Metrics */
 .sec-white { background: #ffffff; padding: 72px 24px; }
 .sec-gray { background: #f8fafc; padding: 72px 24px; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
 .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 56px; }
@@ -62,7 +57,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
 .stat-num { font-size: 40px; font-weight: 900; color: #0077b6; }
 .stat-lbl { font-size: 12px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.8px; margin-top: 6px; }
 
-/* Catchy Illustrated Service Cards */
 .srv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 36px; }
 .srv-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(0, 119, 182, 0.06); transition: 0.25s; display: flex; flex-direction: column; }
 .srv-card:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(0, 119, 182, 0.15); border-color: #0077b6; }
@@ -79,7 +73,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
 .srv-link { background: #f0f9ff; border: 1px solid #bae6fd; color: #0077b6; width: 100%; padding: 13px; border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer; transition: 0.2s; }
 .srv-card:hover .srv-link { background: #0077b6; color: #ffffff; border-color: #0077b6; }
 
-/* Visual Editor & Contact */
 [contenteditable="true"] { outline: 2px dashed #0077b6 !important; outline-offset: 4px; border-radius: 4px; cursor: text; }
 .edit-bar { position: fixed; bottom: 20px; right: 20px; z-index: 999; background: #0077b6; color: #fff; padding: 14px 20px; border-radius: 12px; box-shadow: 0 14px 35px rgba(0,0,0,0.28); display: none; align-items: center; gap: 12px; font-size: 13px; }
 .edit-bar.show { display: flex; }
@@ -90,7 +83,8 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
 .footer { background: #0077b6; color: #f0f9ff; text-align: center; padding: 34px 20px; font-size: 13px; font-weight: 600; }
 
 @media (max-width: 920px) {
-  .hero-grid, .srv-grid, .two-col { grid-template-columns: 1fr; }
+  .srv-grid, .two-col { grid-template-columns: 1fr; }
   .stats-row { grid-template-columns: repeat(2, 1fr); }
   .hero h1 { font-size: 34px; }
+  .hero-frame img { height: 280px; }
 }
