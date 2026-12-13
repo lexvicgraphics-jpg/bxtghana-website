@@ -1,7 +1,7 @@
 (function() {
   var mk = window.SITE.mk, pages = window.SITE.pages, photo = window.SITE.photo;
 
-  // OUR SERVICES PAGE (6 Catchy Enterprise Cards)
+  // OUR SERVICES PAGE (6 Catchy Enterprise Cards with Updated Cloud & Cyber Visuals)
   var sSec = mk('section', 'sec-gray'), sWrap = mk('div', 'wrap');
   var sHead = mk('div', ''); sHead.style.textAlign = 'center';
   sHead.appendChild(mk('span', 'eyebrow editable', 'ENTERPRISE TECHNOLOGY PORTFOLIO'));
@@ -14,19 +14,19 @@
   var grid = mk('div', 'srv-grid'), qMsg = mk('textarea', 'inp');
   [
     {
-      tag: 'Microsoft Cloud', id: '1531482615713-2afd69097998',
+      tag: 'Microsoft Cloud', id: '1451187580459-43490279c0fa',
       t: 'Microsoft Cloud & Hybrid Infrastructure',
       d: 'Work seamlessly from anywhere without heavy server overhead. We migrate and manage Microsoft 365, Azure virtual infrastructure, and automated cloud backups.',
       b: ['Zero-downtime Microsoft 365 & Teams migration', 'Microsoft Azure cloud servers & geo-redundant backup', 'Strict data encryption, compliance & cost control']
     },
     {
-      tag: 'Core Networking', id: '1573164713988-8665fc963095',
+      tag: 'Core Networking', id: '1558494949-ef010cbdcc31',
       t: 'Enterprise LAN/WAN & Data Center Engineering',
       d: 'Eliminate slow networks and costly downtime. Our certified engineers architect high-speed campus routing, core switching, and virtualized data centers.',
       b: ['Multi-vendor routing & switching (Cisco / Extreme)', 'VMware server virtualization & storage consolidation', '24/7 proactive NOC monitoring & SLA maintenance']
     },
     {
-      tag: 'Cybersecurity', id: '1573496359142-b8d87734a5a2',
+      tag: 'Cybersecurity', id: '1526374965328-7f61d4dc18c5',
       t: 'Offensive Security & Penetration Testing',
       d: 'Stop breaches before they happen. We run deep static and dynamic vulnerability audits to uncover weak encryption, malware, and hidden backdoors.',
       b: ['Comprehensive penetration testing & vulnerability scans', 'Next-generation firewall & endpoint protection', 'Actionable security remediation & risk governance']
