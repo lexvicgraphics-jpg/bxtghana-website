@@ -14,49 +14,49 @@
     {
       "title": "Security & Surveillance Systems",
       "category": "security",
-      "image": "https://unsplash.com",
+      "photoId": "1557597774-9d273605dfa9",
       "description": "We protect information from unauthorized disclosure and secure your premises with design, installation, and maintenance of integrated video surveillance, access control, and intruder alarms."
     },
     {
       "title": "Penetration Testing",
       "category": "security",
-      "image": "https://unsplash.com",
+      "photoId": "1550751827-4bd374c3f58b",
       "description": "Using automated tools alongside dynamic and static code analysis, we uncover vulnerabilities, weak encryption, malicious code, and hard-coded backdoors before attackers exploit them."
     },
     {
       "title": "Network Cabling",
       "category": "network",
-      "image": "https://unsplash.com",
+      "photoId": "1544197150-b99a580bb7a8",
       "description": "Avoid network bottlenecks with professionally installed modern structured cabling tailored to increase bandwidth and keep your business ahead of the digital curve."
     },
     {
       "title": "Fiber Optics Solutions",
       "category": "network",
-      "image": "https://unsplash.com",
+      "photoId": "1558494949-ef010cbdcc31",
       "description": "From reliable copper twisted-pair wiring for residential projects to high-speed glass-core fiber optic cabling with minimal signal loss, our experts advise on and install your ideal network."
     },
     {
       "title": "Cloud Services",
       "category": "cloud",
-      "image": "https://unsplash.com",
+      "photoId": "1451187580459-43490279c0fa",
       "description": "Enable secure on- and off-premises collaboration without heavy hardware costs—delivering data security, scalability, mobility, disaster recovery, control, and a competitive edge."
     },
     {
       "title": "IP Phone System (VoIP)",
       "category": "network",
-      "image": "https://unsplash.com",
+      "photoId": "1520333789090-1afc82db536a",
       "description": "Eliminate expensive traditional phone closets with hosted PBX, VoIP technology, and SIP trunking—dramatically reducing local, long-distance, and international call bills."
     },
     {
       "title": "Hospital Management Consultancy",
       "category": "cloud",
-      "image": "https://unsplash.com",
+      "photoId": "1519494026892-80bbd2d6fd0d",
       "description": "Qualified and experienced healthcare management professionals guiding startup projects and existing medical facilities to design, manage, and achieve optimal patient care with efficiency."
     },
     {
       "title": "Enterprise Time & Attendance",
       "category": "security",
-      "image": "https://unsplash.com",
+      "photoId": "1504384308090-c894fdcc538d",
       "description": "Improve workplace efficiency and productivity with real-time attendance tracking software that renders instant results for on-the-spot management decision making."
     }
   ]
