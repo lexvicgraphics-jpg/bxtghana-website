@@ -101,3 +101,29 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
 @media (max-width: 560px) {
   .stats-grid, .srv-grid { grid-template-columns: 1fr; }
 }
+/* Interactive About Us Upgrades */
+.about-hero-banner { background: linear-gradient(135deg, #020617 0%, #0f172a 60%, #1e3a8a 100%); color: #fff; border-radius: 22px; padding: 48px 36px; margin-bottom: 36px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; box-shadow: 0 20px 45px rgba(2,6,23,0.18); }
+.about-hero-banner h2 { font-size: 36px; font-weight: 900; line-height: 1.15; margin: 10px 0 14px; }
+.about-hero-banner p { color: #cbd5e1; font-size: 16px; }
+.about-visual-card { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(56,189,248,0.35); height: 260px; }
+.about-visual-card img { width: 100%; height: 100%; object-fit: cover; animation: slowPan 16s ease-in-out infinite; }
+.about-visual-badge { position: absolute; bottom: 12px; left: 12px; right: 12px; background: rgba(2,6,23,0.88); backdrop-filter: blur(8px); padding: 10px 14px; border-radius: 10px; border: 1px solid #334155; font-size: 12px; color: #e2e8f0; }
+
+.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 28px 0 36px; }
+.step-card { background: #fff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 22px; cursor: pointer; transition: 0.25s; }
+.step-card:hover, .step-card.active { border-color: #1d4ed8; background: #eff6ff; transform: translateY(-4px); box-shadow: 0 12px 26px rgba(29,78,216,0.12); }
+.step-num { display: inline-block; background: #0f172a; color: #38bdf8; font-weight: 900; font-size: 12px; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; }
+.step-card h4 { font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+.step-card p { font-size: 13px; color: #475569; }
+
+.v-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
+.v-tab { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+.v-tab.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+
+@media (max-width: 960px) {
+  .about-hero-banner { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .process-grid { grid-template-columns: 1fr; }
+}
